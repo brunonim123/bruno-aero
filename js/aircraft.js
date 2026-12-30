@@ -220,7 +220,8 @@ export async function createAircraft({ points = 26000 } = {}) {
   // Keep the forward rotor centred within its fan assembly, matching the original placement.
   edfForwardRotor.position.x = .018;
   // Move the complete forward fan assembly towards the nose, not just its rotor.
-  edfForward.position.x -= 1.2;
+  // Move the complete forward fan assembly strongly aft, opposite to the previous noseward shift.
+  edfForward.position.x += 3.6;
   group.add(edfForward);
 
   // Illustrative airflow: lines displaced by the body, with a rolled-up vortex over each wing ----------
