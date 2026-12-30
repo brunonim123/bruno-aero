@@ -153,7 +153,7 @@ export async function createAircraft({ points = 26000 } = {}) {
   // EDF visual: a full-face ducted fan rotor, shown as a non-functional concept illustration.
   const edf = new THREE.Group();
   const edfRotor = new THREE.Group();
-  const edfPosition = new THREE.Vector3((76.2 - MID[0]) * SCALE, (7.4 - MID[2]) * SCALE, 0);
+  const edfPosition = new THREE.Vector3((76 - MID[0]) * SCALE, (7.4 - MID[2]) * SCALE, 0);
   edf.position.copy(edfPosition);
 
   const edfBack = new THREE.Mesh(
@@ -220,7 +220,7 @@ export async function createAircraft({ points = 26000 } = {}) {
   // Keep the forward rotor centred within its fan assembly, matching the original placement.
   edfForwardRotor.position.x = .018;
   // Move the complete forward fan assembly a little farther aft.
-  edfForward.position.x += 1;
+  edfForward.position.x += 0;
   group.add(edfForward);
 
   // Illustrative airflow: lines displaced by the body, with a rolled-up vortex over each wing ----------
