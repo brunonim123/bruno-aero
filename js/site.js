@@ -1,7 +1,9 @@
 // Page behaviour: turns the scroll position into chapter progress and hands it to the 3D scene.
 import { initMotion } from './motion.js';
 
-const root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $ = (s, r = document) => [...r.querySelectorAll(s)];
+const mobileLayout = matchMedia('(max-width: 999px), (pointer: coarse)').matches;
+if (mobileLayout) root.classList.add('mobile-layout');
 root.classList.add('ready');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -32,6 +34,10 @@ function readScroll() {
 
 // Words that belong to a pinned chapter ------------------------------------------------------
 function drawSteps() {
+  if (mobileLayout) {
+    for (const s of steps) { s.el.style.opacity = 1; s.el.style.transform = 'none'; s.el.classList.remove('off'); s.el.inert = false; }
+    return;
+  }
   for (const s of steps) {
     const p = T < s.ch ? -1 : T >= s.ch + 1 ? 2 : (T - s.ch) / .8;
     const inn = s.a < 0 ? 1 : smooth(p, s.a, s.a + .055), out = smooth(p, s.b, s.b + .05), o = inn * (1 - out);
@@ -162,6 +168,7 @@ requestAnimationFrame(loop);
 initMotion();
 
 (async () => {
+  if (mobileLayout) { root.classList.add('no-3d'); return; }
   try {
     const probe = document.createElement('canvas').getContext('webgl2'); if (!probe) throw new Error('no webgl2');
     probe.getExtension('WEBGL_lose_context')?.loseContext();
