@@ -1,7 +1,7 @@
 // Page behaviour: turns the scroll position into chapter progress and hands it to the 3D scene.
 import { initMotion } from './motion.js';
 
-const root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const mobileLayout = matchMedia('(max-width: 999px), (pointer: coarse)').matches;
 if (mobileLayout) root.classList.add('mobile-layout');
 root.classList.add('ready');
