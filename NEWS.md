@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.24
+- Increased the gap between the contact/community links and the FAQ to a much larger responsive 160–240px range.
+- Cut the gap above the footer wordmark to 24–48px on desktop and mobile, moving the closing brand and legal links substantially higher after the FAQ.
+- Updated the visible release version and last-updated timestamp.
+
+
 ## 30 DEC 2026 · V1.1.23
 - Increased the breathing room between the contact/community links and the FAQ, while reducing the oversized footer gap so the closing wordmark and legal links sit higher.
 - Added a live SVG leader line and explanatory EDF-style fan callout to the HSA-700 visual, anchored to the illustrated rear fan and clearly labelled as a visual concept.
