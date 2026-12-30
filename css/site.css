@@ -148,7 +148,7 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
 .faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) 50%/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 14px no-repeat;transition:transform .3s var(--ba-out);color:var(--ba-accent)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 48px 26px 0;color:var(--ba-muted);max-width:620px}
-.footer{padding-top:clamp(24px,4vh,48px)}
+.footer{padding-top:0;margin-top:-112px}
 .wordmark{font:600 min(calc((100vw - 2*var(--ba-gutter))/5.62),15.6rem)/.92 var(--ba-display);letter-spacing:-.055em;white-space:nowrap;margin-left:-.05em}
 .footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:22px 0 28px;margin-top:20px;border-top:1px solid var(--ba-line-strong);font-size:var(--ba-small);color:var(--ba-text)}
 .footer-row nav{display:flex;gap:26px}
