@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.33
+- Increased the FAQ-to-footer wordmark separation to 1,000px on desktop and mobile.
+- Corrected the mobile footer override so it no longer limits the gap to 260px.
+- Left FAQ content, contact links, intro and animations unchanged; updated visible release metadata.
+
+
 ## 30 DEC 2026 · V1.1.32
 - Increased the vertical separation between the FAQ and the BRUNO AERO footer wordmark from 260px to 600px on desktop and mobile.
 - Left the FAQ, contact content, intro and animations unchanged.
