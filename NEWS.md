@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.31
+- Restored a large vertical gap between the FAQ and the BRUNO AERO footer wordmark by moving the footer down 260px; removed the previous negative footer offset that caused overlap.
+- Applied the same separation on mobile and left the FAQ, contact content, intro and animations unchanged.
+- Updated the visible release version and last-updated timestamp.
+
+
 ## 30 DEC 2026 · V1.1.30
 - Pulled the BRUNO AERO footer wordmark and legal links substantially closer to the FAQ by removing footer top padding and applying a 112px upward offset.
 - Kept FAQ item spacing and the intro, text animations and contact content unchanged.
