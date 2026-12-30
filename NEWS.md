@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.16
+- Delayed the HSA-700 visual reveal in the opening sequence and changed it to a gradual, swept-in animation.
+- Shortened the feature drone's final appearance and added a smooth scale-down as it exits.
+- Updated the visible release version and last-updated timestamp.
+
+
 ## 30 DEC 2026 · V1.1.15
 - Extended the Socials section with substantially more scroll space below the links and community feedback, including on mobile.
 - Kept the animated feature-drone visual present further into the Socials and Contact chapters.
