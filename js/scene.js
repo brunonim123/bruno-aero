@@ -117,7 +117,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     const flowIn = smooth(T, at(H, .66), at(H, .84)), flowOut = 1 - smooth(T, at(H, 1.02), at(H, 1.16));
     const go = smooth(T, HF + .66, HF + .84), end = T > CT - .15;
     const cruise = T < at(L, 1) ? .34 * (1 - dissolve) : 0;
-    const shown = (T > at(L, .78) && T < HF + 1) || end; craftRig.visible = shown;
+    const shown = T < HF + 1 || end; craftRig.visible = shown;
     if (shown) {
       craft.set({ gather: ga, points: pts, draw: dr, lines, solid, explode, time: t,
         flowA: Math.max(flowIn * flowOut * .8, (T < at(L, .9) ? .16 * (1 - dissolve) : 0), end ? .14 : 0), vortA: smooth(T, at(H, .76), at(H, .9)) * flowOut, flowHead: T > H && T < HF ? flowIn : 1 });
