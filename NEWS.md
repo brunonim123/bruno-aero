@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.0
+- Replaced the aircraft-schematic opening scene with a large, direct full-screen prompt: “PRESS F11 TO ENTER FULL SCREEN”.
+- Reworked the introduction around black, white and very light sunset-sky-blue tones, with a soft horizon glow and restrained cinematic contrast.
+- Kept the BRUNO AERO identity and engineering focus scenes, with animated reveals, orbital logo details, moving light, staggered panels and a pale-blue transition into the launch page.
+- Kept the 15-second desktop sequence, skip control, mobile bypass and reduced-motion bypass. F11 remains a browser/keyboard action and is not triggered automatically.
+
 ## 30 DEC 2026 · V1.0.9
 - Rebuilt the desktop introduction with a deep-black and electric-blue palette, cyan highlights, illuminated aerospace linework and a more cinematic visual hierarchy.
 - Added animated technical grids, scanning light, airframe reveal, orbiting identity details, staggered capability panels and smooth scene crossfades.
