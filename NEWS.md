@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.15
+- Extended the Socials section with substantially more scroll space below the links and community feedback, including on mobile.
+- Kept the animated feature-drone visual present further into the Socials and Contact chapters.
+- Increased mouse-driven camera parallax responsiveness and drag-to-rotate sensitivity, with faster pointer easing.
+- Updated the visible release version and last-updated timestamp.
+
 ## 30 DEC 2026 · V1.1.14
 - Moved the contact section substantially higher by reducing its top padding again.
 - Increased the space below the FAQ block before the footer wordmark on desktop and mobile.
