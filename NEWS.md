@@ -1,5 +1,10 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.26
+- Moved the entire closing contact and FAQ block substantially higher by removing the oversized blank space after the social links.
+- Reduced the space after the social section to 32px on desktop and mobile, moving the enquiry text, email, community links, FAQ and footer upward together without compressing their internal layout.
+- Updated the visible release version and last-updated timestamp.
+
 ## 30 DEC 2026 · V1.1.25
 - Expanded the vertical spacing between FAQ questions so each item has more breathing room and is no longer tightly packed.
 - Increased the height and padding of each FAQ question row, with a clear gap between items on desktop and mobile.
