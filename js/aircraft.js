@@ -216,6 +216,8 @@ export async function createAircraft({ points = 26000 } = {}) {
   // Reverse the rear-facing unit so its intake faces the opposite direction.
   edf.rotation.y = Math.PI;
   const edfForwardRotor = edfForward.children.find(child => child.type === 'Group');
+  // Set the forward rotor slightly deeper inside its duct instead of flush with the mouth.
+  edfForwardRotor.position.x -= .045;
   group.add(edfForward);
 
   // Illustrative airflow: lines displaced by the body, with a rolled-up vortex over each wing ----------
