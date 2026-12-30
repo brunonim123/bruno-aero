@@ -1,0 +1,37 @@
+/* BRUNO AERO design tokens — v1.0.28 */
+:root{
+  color-scheme:dark;
+  --ba-bg:#080d12;
+  --ba-bg-soft:#0d141b;
+  --ba-panel:#101a22;
+  --ba-text:#edf2f4;
+  --ba-muted:#9aa9b4;
+  --ba-line:rgba(205,220,230,.15);
+  --ba-accent:#a9c0cf;
+  --ba-accent-strong:#d7e6ee;
+  --ba-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --ba-body:"DM Sans",ui-sans-serif,system-ui,sans-serif;
+  --ba-max:1200px;
+  --ba-ease:cubic-bezier(.16,1,.3,1);
+  --ba-motion-fast:300ms;
+  --ba-motion-mid:720ms;
+  --ba-motion-slow:1200ms;
+  --ba-focus-ring:2px solid #a9c0cf;
+  --ba-tap-min:44px;
+}
+
+/* Added for the scroll flight. Everything else in the site uses the values above. */
+:root{
+  --ba-signal:#ffb057;            /* engine glow and the one "needs review" state */
+  --ba-on-light:#080d12;
+  --ba-line-strong:rgba(205,220,230,.34);
+  --ba-scrim:8,13,18;
+  --ba-gutter:clamp(20px,4.6vw,72px);
+  --ba-radius:3px;
+  --ba-out:cubic-bezier(.165,.84,.44,1);
+  --ba-h1:clamp(2.75rem,14.2vw,14.5rem);
+  --ba-h2:clamp(2.2rem,4.3vw,4.4rem);
+  --ba-h3:1.1875rem;
+  --ba-lead:clamp(1.0625rem,1.25vw,1.25rem);
+  --ba-small:.875rem;
+}
