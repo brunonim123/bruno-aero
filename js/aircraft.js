@@ -204,6 +204,8 @@ export async function createAircraft({ points = 26000 } = {}) {
   edfLip.rotation.y = Math.PI / 2;
   edfLip.position.x = .015;
   edf.add(edfLip);
+  // Scale the visual fan to the full tail opening, leaving a narrow, even clearance.
+  edf.scale.setScalar(1.85);
   edf.visible = false;
   group.add(edf);
 

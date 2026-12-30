@@ -1,5 +1,9 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.0.2
+- Enlarged the EDF-style fan assembly by 1.85× so the rotor, backing disc and rim occupy almost the full visible tail opening, with a small perimeter clearance.
+- Kept the fan as a visual-only concept illustration; no functional propulsion specification was added.
+
 ## 30 DEC 2026 · V1.0.1
 - Replaced the HSA-700 rear flame/exhaust visual with a full-face EDF-style fan illustration.
 - Added a circular rotor, nine visual blades, a central hub and an outer lip sized to fill the existing duct opening.
