@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.1
+- Added a second matching EDF-style fan illustration in the forward section of the HSA-700 concept, keeping the existing rear unit; both share the same visual scale, orientation and animation.
+- Refined the intro-to-launch hand-off with a longer coordinated shutter, scene departure, 3D-stage reveal and hero/header entrance.
+- Made the timed finish and SKIP INTRO use the same guarded transition sequence.
+
+
 ## 30 DEC 2026 · V1.1.0
 - Replaced the aircraft-schematic opening scene with a large, direct full-screen prompt: “PRESS F11 TO ENTER FULL SCREEN”.
 - Reworked the introduction around black, white and very light sunset-sky-blue tones, with a soft horizon glow and restrained cinematic contrast.
