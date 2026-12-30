@@ -1,5 +1,12 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.2
+- Rotated the rear EDF-style visual assembly 180 degrees so it faces the opposite direction to the forward unit.
+- Replaced the hard-edged shutter exit with a soft dark crossfade, gentle scene fade and blurred launch-stage/hero reveal; automatic and skipped exits still share the same transition.
+- Increased contrast and text-shadow on the F11 prompt for clearer visibility.
+- Shortened the desktop introduction from 15 to 12 seconds, including scene and progress timing.
+
+
 ## 30 DEC 2026 · V1.1.1
 - Added a second matching EDF-style fan illustration in the forward section of the HSA-700 concept, keeping the existing rear unit; both share the same visual scale, orientation and animation.
 - Refined the intro-to-launch hand-off with a longer coordinated shutter, scene departure, 3D-stage reveal and hero/header entrance.
