@@ -1,5 +1,9 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.11
+- Moved the complete forward EDF assembly a further 0.6 scene units aft, changing its total positive-X translation from 2.4 to 3.0. The rotor, backing disc, outer lip and housing remain grouped; rear EDF remains unchanged.
+- Browser/WebGL visual verification is still required.
+
 ## 30 DEC 2026 · V1.1.10
 - Moved the complete forward EDF assembly a further 0.6 scene units aft, changing its total positive-X translation from 1.8 to 2.4. The rotor, backing disc, outer lip and housing remain grouped; rear EDF remains unchanged.
 - Browser/WebGL visual verification is still required.
