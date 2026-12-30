@@ -1,5 +1,9 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.11
+- Removed the two launch-date and guarantee FAQ entries to reduce crowding near the footer.
+- Updated the visible release version and last-updated timestamp.
+
 ## 30 DEC 2026 · V1.1.10
 - Moved the complete forward EDF assembly a further 0.6 scene units aft, changing its total positive-X translation from 1.8 to 2.4. The rotor, backing disc, outer lip and housing remain grouped; rear EDF remains unchanged.
 - Browser/WebGL visual verification is still required.
