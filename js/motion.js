@@ -12,18 +12,18 @@ export async function initMotion(root = document) {
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const once = (trigger, start) => ({ trigger, start, once: true });
+    const replay = (trigger, start) => ({ trigger, start, toggleActions: 'play reverse play reverse', invalidateOnRefresh: true });
 
     all('[data-m="lines"]').forEach(el => {
       SplitText.create(el, { wordDelimiter: { delimiter: /[ \n]+/, replaceWith: ' ' },
         type: 'lines', mask: 'lines', linesClass: 'm-line', autoSplit: true,
-        onSplit: s => gsap.from(s.lines, { yPercent: 110, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: once(el, 'top 88%') }),
+        onSplit: s => gsap.from(s.lines, { yPercent: 110, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: replay(el, 'top 88%') }),
       });
     });
 
     const chars = (sel, yPercent, duration, stagger, start) => all(sel).forEach(el => {
       const s = SplitText.create(el, { type: 'chars', mask: 'chars' });
-      gsap.from(s.chars, { yPercent, duration, stagger, ease: 'expo.out', scrollTrigger: once(el, start) });
+      gsap.from(s.chars, { yPercent, duration, stagger, ease: 'expo.out', scrollTrigger: replay(el, start) });
     });
     all('[data-m="wordmark"]').forEach(el => {
       const s = SplitText.create(el, { type: 'chars', mask: 'chars' });
@@ -32,10 +32,10 @@ export async function initMotion(root = document) {
       });
     });
 
-    all('[data-m="block"]').forEach(el => gsap.from(el, { y: 24, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: once(el, 'top 85%') }));
+    all('[data-m="block"]').forEach(el => gsap.from(el, { y: 24, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: replay(el, 'top 85%') }));
 
     const group = (name, from, duration, stagger) => all(`[data-m="${name}"]`).forEach(el => gsap.from(el.querySelectorAll('[data-m-item]'), {
-      ...from, opacity: 0, duration, stagger, ease: 'power3.out', scrollTrigger: once(el, 'top 85%'),
+      ...from, opacity: 0, duration, stagger, ease: 'power3.out', scrollTrigger: replay(el, 'top 85%'),
     }));
     group('rows', { x: -12 }, .7, .05);
     group('list', { y: 20 }, .6, .06);
