@@ -15,7 +15,7 @@ if (desktopIntro && matchMedia('(min-width:1000px) and (pointer:fine) and (prefe
     desktopIntro.classList.add('is-exiting');
     desktopIntro.setAttribute('aria-hidden', 'true');
     skipIntro?.blur();
-    setTimeout(() => { desktopIntro.remove(); }, 1400);
+    setTimeout(() => { desktopIntro.remove(); }, 3500);
   };
   skipIntro?.addEventListener('click', finishIntro);
   requestAnimationFrame(() => {
@@ -62,7 +62,7 @@ function drawSteps() {
   }
   for (const s of steps) {
     const p = T < s.ch ? -1 : T >= s.ch + 1 ? 2 : (T - s.ch) / .8;
-    const inn = s.a < 0 ? 1 : smooth(p, s.a, s.a + .055), out = smooth(p, s.b, s.b + .05), o = inn * (1 - out);
+    const inn = s.a < 0 ? 1 : smooth(p, s.a, s.a + .055), fadeSpan = s.el.closest('.pin-hero') ? .42 : .05, out = smooth(p, s.b, s.b + fadeSpan), o = inn * (1 - out);
     if (o === s.o) continue;
     s.o = o;
     s.el.style.opacity = o; s.el.style.transform = reduced.matches ? 'none' : `translate3d(0,${((1 - inn) * 44 - out * 44).toFixed(2)}px,0)`;
