@@ -21,7 +21,7 @@ if (desktopIntro && matchMedia('(min-width:1000px) and (pointer:fine) and (prefe
   requestAnimationFrame(() => {
     desktopIntro.classList.add('is-active');
     if (skipIntro) skipIntro.tabIndex = 0;
-    introTimer = setTimeout(finishIntro, 15000);
+    introTimer = setTimeout(finishIntro, 12000);
   });
 } else {
   desktopIntro?.remove();

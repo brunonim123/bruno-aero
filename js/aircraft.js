@@ -213,6 +213,8 @@ export async function createAircraft({ points = 26000 } = {}) {
   // The two units are spaced along the fuselage centreline, facing the same direction.
   const edfForward = edf.clone(true);
   edfForward.position.set((61 - MID[0]) * SCALE, edfPosition.y, 0);
+  // Reverse the rear-facing unit so its intake faces the opposite direction.
+  edf.rotation.y = Math.PI;
   const edfForwardRotor = edfForward.children.find(child => child.type === 'Group');
   group.add(edfForward);
 
