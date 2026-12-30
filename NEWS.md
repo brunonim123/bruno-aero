@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.34
+- Adjusted the HSA-700 camera-facing yaw during the “Built around big questions” projects scene so the nose points slightly more towards the viewer.
+- Kept the change limited to the projects-scene viewing angle; other aircraft scenes, model geometry and animations remain unchanged.
+- Updated the visible release version and last-updated timestamp.
+
+
 ## 30 DEC 2026 · V1.1.33
 - Increased the FAQ-to-footer wordmark separation to 1,000px on desktop and mobile.
 - Corrected the mobile footer override so it no longer limits the gap to 260px.
