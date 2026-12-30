@@ -263,6 +263,7 @@ export async function createAircraft({ points = 26000 } = {}) {
   const anchors = {
     nose: new THREE.Vector3(-4.1, .05, -.1), wing: new THREE.Vector3(2.9, 0, -1.75),
     fins: new THREE.Vector3(3.85, .85, 1.33), core: new THREE.Vector3(-.55, .05, -.36),
+    edf: edfPosition.clone(),
   };
 
   return {
