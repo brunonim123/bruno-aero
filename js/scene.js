@@ -107,7 +107,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     const dissolve = smooth(T, at(L, .82), at(P, .04)), gather = smooth(T, at(P, .08), at(P, .38));
     const draw = smooth(T, at(P, .34), at(P, .62)), build = smooth(T, at(P, .64), at(P, .92));
     const inPromise = T > at(L, .8) && T < at(P, 1.2);
-    let solid = inPromise ? (T < at(P, .05) ? 1 - dissolve : build) : smooth(T, at(L, .34), at(L, .62)), lines = inPromise ? smooth(draw, 0, .1) : smooth(T, at(L, .3), at(L, .5)), dr = inPromise ? draw : smooth(T, at(L, .3), at(L, .52)), pts = inPromise ? dissolve * (1 - smooth(build, .8, 1)) : 1 - smooth(T, at(L, .34), at(L, .62));
+    let solid = inPromise ? (T < at(P, .05) ? 1 - dissolve : build) : smooth(T, at(L, .46), at(L, .72)), lines = inPromise ? smooth(draw, 0, .1) : smooth(T, at(L, .42), at(L, .64)), dr = inPromise ? draw : smooth(T, at(L, .42), at(L, .66)), pts = inPromise ? dissolve * (1 - smooth(build, .8, 1)) : 1 - smooth(T, at(L, .46), at(L, .72));
     let ga = inPromise ? (T < at(P, .05) ? 1 - dissolve * dissolve : gather) : 1;
     if (T > at(H, 1) && T < HF + .8) { // drawing view behind the project file
       const inn = smooth(T, at(H, 1.04), HF + .08), out = smooth(T, HF + .6, HF + .74);
@@ -117,7 +117,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     const flowIn = smooth(T, at(H, .66), at(H, .84)), flowOut = 1 - smooth(T, at(H, 1.02), at(H, 1.16));
     const go = smooth(T, HF + .66, HF + .84), end = T > CT - .15;
     const cruise = T < at(L, 1) ? .34 * (1 - dissolve) : 0;
-    const shown = (T > at(L, .32) && T < HF + 1) || end; craftRig.visible = shown;
+    const shown = (T > at(L, .42) && T < HF + 1) || end; craftRig.visible = shown;
     if (shown) {
       craft.set({ gather: ga, points: pts, draw: dr, lines, solid, explode, time: t,
         flowA: Math.max(flowIn * flowOut * .8, (T < at(L, .9) ? .16 * (1 - dissolve) : 0), end ? .14 : 0), vortA: smooth(T, at(H, .76), at(H, .9)) * flowOut, flowHead: T > H && T < HF ? flowIn : 1 });
@@ -127,7 +127,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
       craft.uni.uTime.value = t; craft.ribbons.forEach(r => { r.material.uniforms.uTime.value = t * .8; });
     }
     // Feature drone ------------------------------------------------------------
-    const inG = T > at(P, .98) && T < at(H, .12), inD = T > HF + .78 && T < at(S, .12), inF = T > at(S, 1.02) && T < CT + .2;
+    const inG = T > at(P, .98) && T < at(H, .12), inD = T > HF + .78 && T < at(S, .12), inF = T > at(S, 1.02) && T < CT + .08;
     droneRig.visible = inG || inD || inF;
     if (droneRig.visible) {
       const ex = window4(T, at(D, .28), at(D, .46), at(D, .7), at(D, .9)), hov = 1 - ex;
@@ -137,7 +137,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
       if (inD) { const a = smooth(T, HF + .8, at(D, .06)), b = smooth(T, at(D, .98), at(S, .1)); p = [lerp(7, 0, a), lerp(2.6, 0, a) + b * 3, lerp(4, 0, a) + b * 8]; yaw = lerp(1.4, 0, a) + st.drag; roll = (1 - a) * .6; sc = 1 - b * .86; }
       if (inF) { yaw = t * .16 + st.drag; }
       droneRig.position.set(p[0], p[1] + Math.sin(t * .9) * .045 * hov, p[2]);
-      droneRig.rotation.set(Math.sin(t * .7) * .03 * hov + roll * .4, yaw, Math.cos(t * .8) * .03 * hov + roll); droneRig.scale.setScalar(sc * (inF ? 1 - smooth(T, CT - .04, CT + .2) : 1));
+      droneRig.rotation.set(Math.sin(t * .7) * .03 * hov + roll * .4, yaw, Math.cos(t * .8) * .03 * hov + roll); droneRig.scale.setScalar(sc * (inF ? 1 - smooth(T, CT - .08, CT + .08) : 1));
       drone.eye.rotation.set(0, Math.sin(t * .5) * .3 * hov, Math.sin(t * .33) * .16 * hov);
     }
     // Drone system -----------------------------------------------------------------
