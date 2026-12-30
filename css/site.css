@@ -141,9 +141,9 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
 .email:hover{border-color:var(--ba-text)}
 .faq{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,760px);gap:32px 64px;margin-top:clamp(160px,20vh,240px)}
 .faq h3{font-size:clamp(1.5rem,2.2vw,2.125rem);letter-spacing:-.03em;line-height:1.15;max-width:9em}
-.faq details{border-top:1px solid var(--ba-line)}
-.faq details:last-child{border-bottom:1px solid var(--ba-line)}
-.faq summary{display:flex;justify-content:space-between;gap:24px;align-items:center;min-height:64px;padding:16px 0;font:500 1.125rem/1.35 var(--ba-display);cursor:pointer;list-style:none}
+.faq-items{display:grid;gap:28px}
+.faq details{border-top:1px solid var(--ba-line);border-bottom:1px solid var(--ba-line)}
+.faq summary{display:flex;justify-content:space-between;gap:24px;align-items:center;min-height:92px;padding:24px 0;font:500 1.125rem/1.35 var(--ba-display);cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) 50%/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 14px no-repeat;transition:transform .3s var(--ba-out);color:var(--ba-accent)}
 .faq details[open] summary::after{transform:rotate(45deg)}
