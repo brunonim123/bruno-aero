@@ -194,6 +194,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
   const anchors = {
     'hsa:nose': [craft.group, craft.anchors.nose], 'hsa:wing': [craft.parts.find(p => p.userData.name === 'wing' && p.userData.side < 0), craft.anchors.wing],
     'hsa:fins': [craft.parts.find(p => p.userData.name === 'fin' && p.userData.side < 0), craft.anchors.fins], 'hsa:core': [craft.parts.find(p => p.userData.name === 'core'), craft.anchors.core],
+    'hsa:edf': [craft.group, craft.anchors.edf],
     'drone:rotor': [drone.body, drone.anchors.rotor], 'drone:board': [drone.body, drone.anchors.board], 'drone:battery': [drone.body, drone.anchors.battery], 'drone:cam': [drone.body, drone.anchors.cam],
     flag: [null, swarm.flagPos],
   };
