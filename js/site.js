@@ -9,11 +9,13 @@ if (desktopIntro && matchMedia('(min-width:1000px) and (pointer:fine) and (prefe
   const skipIntro = $('#intro-skip');
   let introTimer;
   const finishIntro = () => {
+    if (desktopIntro.classList.contains('is-exiting')) return;
     clearTimeout(introTimer);
     root.classList.add('intro-complete');
     desktopIntro.classList.add('is-exiting');
+    desktopIntro.setAttribute('aria-hidden', 'true');
     skipIntro?.blur();
-    setTimeout(() => { desktopIntro.remove(); }, 950);
+    setTimeout(() => { desktopIntro.remove(); }, 1400);
   };
   skipIntro?.addEventListener('click', finishIntro);
   requestAnimationFrame(() => {

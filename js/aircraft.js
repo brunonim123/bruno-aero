@@ -209,6 +209,13 @@ export async function createAircraft({ points = 26000 } = {}) {
   edf.visible = false;
   group.add(edf);
 
+  // Matching forward EDF illustration: same scale, orientation and rotor detail.
+  // The two units are spaced along the fuselage centreline, facing the same direction.
+  const edfForward = edf.clone(true);
+  edfForward.position.set((61 - MID[0]) * SCALE, edfPosition.y, 0);
+  const edfForwardRotor = edfForward.children.find(child => child.type === 'Group');
+  group.add(edfForward);
+
   // Illustrative airflow: lines displaced by the body, with a rolled-up vortex over each wing ----------
   const R = x => { // rough body radius along the length, from the model
     const t = (x + 5) / 9.8; if (t < 0 || t > 1) return t < 0 ? 0 : .5 * Math.exp(-(t - 1) * 3);
@@ -252,7 +259,7 @@ export async function createAircraft({ points = 26000 } = {}) {
   };
 
   return {
-    group, parts, uni, cloud, edf, edfRotor, anchors, flow, vortex, ribbons: [flow, vortex], skin, M,
+    group, parts, uni, cloud, edf, edfForward, edfRotor, edfForwardRotor, anchors, flow, vortex, ribbons: [flow, vortex], skin, M,
     set({ gather = 1, points = 0, draw = 0, lines = 0, solid = 1, explode = 0, time = 0, flowA = 0, vortA = 0, flowHead = 1 }) {
       uni.uDraw.value = draw; uni.uLines.value = lines; uni.uSolid.value = solid;
       cloud.material.uniforms.uGather.value = gather; cloud.material.uniforms.uAlpha.value = points; cloud.visible = points > .005;
@@ -266,7 +273,8 @@ export async function createAircraft({ points = 26000 } = {}) {
         if (name === 'fin') p.position.set(.5 * k, 1.35 * k, side * .55 * k);
         if (name === 'core') p.position.set(.1 * k, -1.75 * k, 0);
       });
-      edf.visible = solid > .98; edfRotor.rotation.x = time * 18;
+      edf.visible = solid > .98; edfForward.visible = solid > .98;
+      edfRotor.rotation.x = time * 18; edfForwardRotor.rotation.x = time * 18;
       flow.material.uniforms.uAlpha.value = flowA; flow.visible = flowA > .005; flow.material.uniforms.uHead.value = flowHead * 1.06;
       vortex.material.uniforms.uAlpha.value = vortA; vortex.visible = vortA > .005; vortex.material.uniforms.uHead.value = flowHead * 1.06;
     },
