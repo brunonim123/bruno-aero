@@ -107,7 +107,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     const dissolve = smooth(T, at(L, .82), at(P, .04)), gather = smooth(T, at(P, .08), at(P, .38));
     const draw = smooth(T, at(P, .34), at(P, .62)), build = smooth(T, at(P, .64), at(P, .92));
     const inPromise = T > at(L, .8) && T < at(P, 1.2);
-    let solid = inPromise ? (T < at(P, .05) ? 1 - dissolve : build) : smooth(T, at(L, .72), at(L, .90)), lines = inPromise ? smooth(draw, 0, .1) : smooth(T, at(L, .70), at(L, .86)), dr = inPromise ? draw : smooth(T, at(L, .70), at(L, .88)), pts = inPromise ? dissolve * (1 - smooth(build, .8, 1)) : 1 - smooth(T, at(L, .72), at(L, .90));
+    let solid = inPromise ? (T < at(P, .05) ? 1 - dissolve : build) : (T < at(L, .8) ? 1 : smooth(T, at(L, .72), at(L, .90))), lines = inPromise ? smooth(draw, 0, .1) : (T < at(L, .8) ? 0 : smooth(T, at(L, .70), at(L, .86))), dr = inPromise ? draw : (T < at(L, .8) ? 1 : smooth(T, at(L, .70), at(L, .88))), pts = inPromise ? dissolve * (1 - smooth(build, .8, 1)) : (T < at(L, .8) ? 0 : 1 - smooth(T, at(L, .72), at(L, .90)));
     let ga = inPromise ? (T < at(P, .05) ? 1 - dissolve * dissolve : gather) : 1;
     if (T > at(H, 1) && T < HF + .8) { // drawing view behind the project file
       const inn = smooth(T, at(H, 1.04), HF + .08), out = smooth(T, HF + .6, HF + .74);
