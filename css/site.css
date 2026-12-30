@@ -219,3 +219,48 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
 .no-3d .stage{background:#080d12 url("../assets/still-launch.jpg") 50% 50%/cover no-repeat}
 .no-3d .stage::after{opacity:1;background:rgba(var(--ba-scrim),.55)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+
+
+/* Mobile reading mode — desktop keeps the cinematic pinned experience. */
+@media (max-width:999px), (pointer:coarse) {
+  html.mobile-layout .stage { display:none!important; }
+  html.mobile-layout .flight { height:auto!important; min-height:0; }
+  html.mobile-layout .pin {
+    position:relative!important; top:auto!important; height:auto!important; min-height:0;
+    overflow:visible!important; padding:clamp(76px,12vh,112px) var(--ba-gutter) 52px;
+  }
+  html.mobile-layout .pin-hero { min-height:76svh; align-items:flex-end; padding-bottom:36px; }
+  html.mobile-layout .hero-copy { width:100%; }
+  html.mobile-layout .hero-copy h1 { white-space:normal; overflow-wrap:anywhere; }
+  html.mobile-layout .hero-row { flex-direction:column; align-items:flex-start; }
+  html.mobile-layout .hero-row .actions { width:100%; }
+  html.mobile-layout .hero-row .actions .button { flex:1 1 140px; }
+  html.mobile-layout .step,
+  html.mobile-layout.js .step {
+    position:relative!important; inset:auto!important; top:auto!important; right:auto!important; bottom:auto!important; left:auto!important;
+    translate:none!important; transform:none!important; opacity:1!important; visibility:visible!important;
+    max-width:680px; margin:0 0 44px!important; pointer-events:auto;
+  }
+  html.mobile-layout .step:last-child { margin-bottom:0!important; }
+  html.mobile-layout [data-step] { opacity:1!important; visibility:visible!important; }
+  html.mobile-layout .step-callouts { height:auto!important; padding:0!important; }
+  html.mobile-layout .callouts { display:grid!important; grid-template-columns:1fr 1fr; gap:18px 16px; }
+  html.mobile-layout .callouts li { position:relative!important; inset:auto!important; width:auto!important; opacity:1!important; padding-top:12px; border-top:1px solid var(--ba-line); }
+  html.mobile-layout .step .callouts p { max-width:none; }
+  html.mobile-layout .pin-note,
+  html.mobile-layout.js .pin-note { position:relative!important; inset:auto!important; max-width:none; margin-top:32px; }
+  html.mobile-layout .tag,
+  html.mobile-layout .leaders { display:none!important; }
+  html.mobile-layout .file { padding:76px 0!important; background:rgba(var(--ba-scrim),.92); }
+  html.mobile-layout #socials { padding:76px 0!important; background:rgba(var(--ba-scrim),.92); }
+  html.mobile-layout .plain { padding-top:76px; }
+  html.mobile-layout .faq { grid-template-columns:1fr; }
+  html.mobile-layout .facts>div { grid-template-columns:1fr; gap:8px; }
+  html.mobile-layout .project-links { grid-template-columns:1fr; }
+  html.mobile-layout .contact-actions,
+  html.mobile-layout .contact-actions .actions { width:100%; }
+  html.mobile-layout .contact-actions .button { width:100%; }
+  html.mobile-layout .milestone { width:100%; }
+  html.mobile-layout .countdown { gap:8px; justify-content:space-between; }
+  html.mobile-layout .countdown strong { font-size:clamp(2rem,10vw,3.5rem); }
+}
