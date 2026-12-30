@@ -1,5 +1,10 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.25
+- Expanded the vertical spacing between FAQ questions so each item has more breathing room and is no longer tightly packed.
+- Increased the height and padding of each FAQ question row, with a clear gap between items on desktop and mobile.
+- Updated the visible release version and last-updated timestamp.
+
 ## 30 DEC 2026 · V1.1.24
 - Increased the gap between the contact/community links and the FAQ to a much larger responsive 160–240px range.
 - Cut the gap above the footer wordmark to 24–48px on desktop and mobile, moving the closing brand and legal links substantially higher after the FAQ.
