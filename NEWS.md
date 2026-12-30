@@ -1,5 +1,10 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.21
+- Restored the HSA-700 visual in the very beginning of the launch scene; it remains visible as the opening point-cloud form while its later solid/line reveal keeps the delayed timing.
+- Kept the feature drone's shortened final appearance and faster exit unchanged.
+- Updated the visible release version and last-updated timestamp.
+
 ## 30 DEC 2026 · V1.1.20
 - Delayed the opening HSA-700/UAV appearance substantially and pushed its visual build later.
 - Made the feature drone leave earlier, with a shorter, faster final fade-out.
