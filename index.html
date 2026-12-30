@@ -33,6 +33,54 @@
   <script src="./js/site.js" type="module"></script>
 </head>
 <body>
+  <div class="desktop-intro" id="desktop-intro" aria-hidden="true">
+    <div class="intro-grain"></div>
+    <div class="intro-scene intro-galaxy">
+      <div class="intro-nebula intro-nebula-a"></div><div class="intro-nebula intro-nebula-b"></div>
+      <div class="intro-stars intro-stars-a"></div><div class="intro-stars intro-stars-b"></div><div class="intro-stars intro-stars-c"></div>
+      <div class="intro-galaxy-core"></div>
+      <div class="intro-copy intro-galaxy-copy"><span>BEYOND THE KNOWN</span><b>A NEW HORIZON</b><i>IDEAS BEGIN AS QUESTIONS.</i></div>
+    </div>
+    <div class="intro-scene intro-brand">
+      <div class="intro-brand-orbit"></div>
+      <img src="./assets/bruno-aero-mark.svg" alt="">
+      <div class="intro-brand-name">BRUNO <b>AERO</b></div>
+      <span>INDEPENDENT AEROSPACE &amp; AI</span>
+      <small>ENGINEERING THE NEXT QUESTION</small>
+    </div>
+    <div class="intro-scene intro-earth">
+      <div class="intro-earth-grid"></div>
+      <div class="intro-earth-wrap">
+        <svg class="intro-earth-svg" viewBox="0 0 520 520" role="presentation" aria-hidden="true">
+          <defs>
+            <radialGradient id="earthOcean" cx="34%" cy="28%" r="75%"><stop offset="0" stop-color="#6d8797"/><stop offset=".38" stop-color="#294454"/><stop offset=".78" stop-color="#10232f"/><stop offset="1" stop-color="#050c13"/></radialGradient>
+            <linearGradient id="earthRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce9f0" stop-opacity=".9"/><stop offset=".4" stop-color="#8eaebe" stop-opacity=".22"/><stop offset="1" stop-color="#6e8798" stop-opacity=".04"/></linearGradient>
+            <clipPath id="earthClip"><circle cx="260" cy="260" r="224"/></clipPath>
+            <filter id="earthGlow"><feGaussianBlur stdDeviation="15"/></filter>
+          </defs>
+          <circle cx="260" cy="260" r="238" fill="#83a9bc" opacity=".13" filter="url(#earthGlow)"/>
+          <circle cx="260" cy="260" r="224" fill="url(#earthOcean)" stroke="url(#earthRim)" stroke-width="2"/>
+          <g clip-path="url(#earthClip)">
+            <g fill="#9cac9e" stroke="#c3d1c6" stroke-opacity=".28" stroke-width="2">
+              <path d="M65 140l27-34 43-12 30 16 18 28-14 23-32 4-16 25-29-5-10-22-23-3z M157 202l34 9 25 35-4 37-18 34-7 47-24 44-20-24-8-52-20-42 9-42z M238 112l31-23 41 9 25 24-14 23-35 6-19 25-24-13-18-24z M260 195l32-18 49 13 23 34-16 34-5 45-23 37-27-13-9-41-26-26-17-38z M352 104l39-16 41 24 10 35-25 18-34-13-31-20z M388 258l39-12 33 21-10 31-39 8-24-20z" />
+            </g>
+            <g fill="none" stroke="#d9e6ec" stroke-opacity=".18">
+              <ellipse cx="260" cy="260" rx="105" ry="224"/><ellipse cx="260" cy="260" rx="174" ry="224"/>
+              <path d="M38 260h444M55 174h410M55 346h410"/>
+            </g>
+            <path d="M35 170Q260 20 485 170" fill="none" stroke="#dcebf2" stroke-opacity=".25" stroke-width="2"/>
+            <path d="M32 285Q260 420 488 285" fill="none" stroke="#dcebf2" stroke-opacity=".16" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="intro-orbit intro-orbit-one"></div><div class="intro-orbit intro-orbit-two"></div>
+        <span class="intro-location intro-location-a">51°30′ N · 00°07′ W</span>
+        <span class="intro-location intro-location-b">ONE CONNECTED WORLD</span>
+      </div>
+      <div class="intro-copy intro-earth-copy"><span>ONE PLANET. ENDLESS QUESTIONS.</span><b>THE FUTURE IS BUILT<br>BY THE CURIOUS.</b><i>BRUNO AERO · EST. 2026</i></div>
+    </div>
+    <div class="intro-interface"><span class="intro-index">BA / 001</span><span class="intro-status">INITIALISING EXPERIENCE</span><button type="button" id="intro-skip" tabindex="-1">SKIP INTRO <span>↗</span></button></div>
+    <div class="intro-progress"><span></span></div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="stage" aria-hidden="true"><canvas id="stage"></canvas></div>
 
@@ -265,7 +313,7 @@
         <div class="wrap">
           <div class="wordmark" data-m="wordmark" aria-hidden="true">BRUNO AERO</div>
           <div class="footer-row">
-            <span>© 2026 BRUNO AERO</span><span class="footer-updated">V1.0.3 · UPDATED 30 DEC 2026 · 20:25 GMT+0</span>
+            <span>© 2026 BRUNO AERO</span><span class="footer-updated">V1.0.4 · UPDATED 30 DEC 2026 · 20:36 GMT+0</span>
             <nav aria-label="Legal"><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./cookies.html">Cookies</a><a href="./refunds.html">Refunds</a></nav>
           </div>
         </div>
