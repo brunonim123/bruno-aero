@@ -139,7 +139,7 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
 .contact-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px;margin-top:64px;padding-top:32px;border-top:1px solid var(--ba-line)}
 .email{display:inline-flex;align-items:center;min-height:48px;font:500 clamp(1.3rem,3vw,2.75rem)/1.15 var(--ba-display);letter-spacing:-.03em;border-bottom:1px solid var(--ba-line-strong);padding-bottom:6px;transition:border-color .2s}
 .email:hover{border-color:var(--ba-text)}
-.faq{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,760px);gap:32px 64px;margin-top:clamp(160px,20vh,240px)}
+.faq{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,760px);gap:32px 64px;margin-top:clamp(48px,6vh,72px)}
 .faq h3{font-size:clamp(1.5rem,2.2vw,2.125rem);letter-spacing:-.03em;line-height:1.15;max-width:9em}
 .faq-items{display:grid;gap:28px}
 .faq details{border-top:1px solid var(--ba-line);border-bottom:1px solid var(--ba-line)}
