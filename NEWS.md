@@ -1,5 +1,12 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.23
+- Increased the breathing room between the contact/community links and the FAQ, while reducing the oversized footer gap so the closing wordmark and legal links sit higher.
+- Added a live SVG leader line and explanatory EDF-style fan callout to the HSA-700 visual, anchored to the illustrated rear fan and clearly labelled as a visual concept.
+- Changed section entrance animations to replay on re-entry and reverse on exit, with refreshed trigger measurements for more consistent scrolling.
+- Updated the visible release version and last-updated timestamp.
+
+
 ## 30 DEC 2026 · V1.1.22
 - Restored the HSA-700 as a fully solid aircraft at the very start of the launch scene, instead of showing its dotted point-cloud form.
 - Kept the later launch transition and subsequent project-scene animation intact.
