@@ -8,8 +8,6 @@
 - Added a hard-edged shutter transition into the launch screen and a transform-only headline movement.
 - Preserved the skip control, F11 hint, desktop-only behaviour, mobile bypass and reduced-motion bypass.
 
-# BRUNO AERO — News
-
 ## 30 DEC 2026 · V1.0.7
 - Extended the desktop opening sequence from 6 to 10 seconds, giving each visual phase more room to breathe.
 - Reworked the intro palette to match the launch screen: deep charcoal, restrained blue-grey, silver and the site's existing typography tokens.
