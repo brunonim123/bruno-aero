@@ -1,5 +1,10 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.6
+- Moved the forward EDF-style visual rotor strongly in the opposite local-X direction, from -0.18 to +0.55.
+- Kept the rear rotor at +0.018 and left both duct housings unchanged.
+- This is a visual placement adjustment only; browser/WebGL appearance still requires visual verification.
+
 ## 30 DEC 2026 · V1.1.5
 - Restored the rear EDF rotor to its original local X position of +0.018.
 - Moved the forward EDF rotor substantially in the opposite local-X direction from V1.1.4, to -0.18. This deliberately separates the two rotor adjustments instead of shifting the rear unit.
