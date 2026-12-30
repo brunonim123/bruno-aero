@@ -1,5 +1,10 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.18
+- Delayed the HSA-700 visual appearance in the opening scene and extended its fade-in.
+- Shortened the feature drone's final on-screen window and made its exit fade faster.
+- Updated the visible release version and last-updated timestamp.
+
 ## 30 DEC 2026 · V1.1.17
 - Changed the footer BRUNO AERO wordmark animation so it replays on every re-entry and reverses when scrolling away, rather than running only once.
 - Made its ScrollTrigger respond to refreshed layout measurements.
