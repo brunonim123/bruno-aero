@@ -1,5 +1,9 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.9
+- Reduced the complete forward EDF assembly's aft translation from 3.6 to 1.8 scene units after the previous position was too far. Rotor, backing disc, outer lip and housing remain grouped; rear EDF remains unchanged.
+- Browser/WebGL visual verification is still required.
+
 ## 30 DEC 2026 · V1.1.8
 - Moved the complete forward EDF illustration 3.6 scene units in positive X (aft, away from the nose), reversing the previous 1.2-unit noseward shift and leaving the rotor, backing disc, outer lip and fan housing together as one assembly.
 - Rear EDF assembly remains unchanged. Browser/WebGL visual verification is still required.
