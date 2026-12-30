@@ -1,5 +1,12 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.0.9
+- Rebuilt the desktop introduction with a deep-black and electric-blue palette, cyan highlights, illuminated aerospace linework and a more cinematic visual hierarchy.
+- Added animated technical grids, scanning light, airframe reveal, orbiting identity details, staggered capability panels and smooth scene crossfades.
+- Replaced the hard mechanical exit with a blue-lit shutter transition into the launch screen.
+- Made the website header fully transparent at all scroll positions, removing its grey scroll-state panel and backdrop blur.
+- Preserved the 15-second three-chapter structure, skip control, F11 hint, mobile bypass and reduced-motion bypass.
+
 ## 30 DEC 2026 · V1.0.8
 - Rebuilt the desktop introduction as three equal five-second chapters, for a total runtime of 15 seconds.
 - Replaced the space/planet sequence and generic slogans with technical aerospace, defence-technology, aerial-systems and engineering language.
