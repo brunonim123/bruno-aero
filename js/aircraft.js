@@ -217,9 +217,9 @@ export async function createAircraft({ points = 26000 } = {}) {
   // Reverse the rear-facing unit so its intake faces the opposite direction.
   edf.rotation.y = Math.PI;
   const edfForwardRotor = edfForward.children.find(child => child.type === 'Group');
-  // The nose points along -X, so +X is aft. Set the rotor aft of its previous forward-biased position, deeper inside the duct.
-  // Move the forward EDF rotor substantially in the opposite local-X direction from V1.1.4.
-  edfForwardRotor.position.x = -.18;
+  // The forward rotor is shifted strongly in the positive local-X direction for this visual iteration.
+  // Keep this adjustment isolated from the rear rotor and both duct housings.
+  edfForwardRotor.position.x = .55;
   group.add(edfForward);
 
   // Illustrative airflow: lines displaced by the body, with a rolled-up vortex over each wing ----------
