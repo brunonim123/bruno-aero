@@ -293,7 +293,7 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
   .identity-lockup{position:absolute;left:50%;top:49%;width:min(80vw,1000px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;animation:identitySet 5s cubic-bezier(.2,.7,.2,1) both}
   @keyframes identitySet{0%{transform:translate(-50%,-50%) scale(.94)}100%{transform:translate(-50%,-50%) scale(1)}}
   .identity-mark{width:clamp(90px,9vw,132px);height:clamp(90px,9vw,132px);display:grid;place-items:center;background:#080d12;border:1px solid #536777}
-  .identity-mark img{display:block;width:74%;height:auto;filter:none}
+  .identity-mark img{display:block;width:74%;height:auto}
   .identity-wordmark{margin-top:28px;white-space:nowrap;font:600 clamp(3rem,7vw,7rem)/.95 var(--ba-display);letter-spacing:.1em;color:#edf2f4}
   .identity-wordmark b{font-weight:400;color:#a9c0cf}
   .identity-rule{width:min(38vw,440px);height:2px;margin:28px 0 20px;background:#536777}
