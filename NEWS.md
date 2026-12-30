@@ -1,5 +1,9 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.0.6
+- Repositioned the galaxy headline, BRUNO AERO identity and Earth sequence around the vertical centre of the desktop screen.
+- Added a restrained full-screen viewing hint: “For the best experience, press F11 to enter full screen.” with a compact keycap treatment.
+
 ## 30 DEC 2026 · V1.0.5
 - Refined the desktop opening sequence from 10 seconds to 6 seconds, with tighter scene timing and a faster, cleaner exit.
 - Re-centred the galaxy, BRUNO AERO emblem and wordmark, and Earth composition around the middle of the screen.
