@@ -25,7 +25,12 @@ export async function initMotion(root = document) {
       const s = SplitText.create(el, { type: 'chars', mask: 'chars' });
       gsap.from(s.chars, { yPercent, duration, stagger, ease: 'expo.out', scrollTrigger: once(el, start) });
     });
-    chars('[data-m="wordmark"]', 105, 1.3, .07, 'top 96%');
+    all('[data-m="wordmark"]').forEach(el => {
+      const s = SplitText.create(el, { type: 'chars', mask: 'chars' });
+      gsap.from(s.chars, { yPercent: 105, duration: 1.3, stagger: .07, ease: 'expo.out',
+        scrollTrigger: { trigger: el, start: 'top 96%', toggleActions: 'play reverse play reverse', invalidateOnRefresh: true },
+      });
+    });
 
     all('[data-m="block"]').forEach(el => gsap.from(el, { y: 24, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: once(el, 'top 85%') }));
 
