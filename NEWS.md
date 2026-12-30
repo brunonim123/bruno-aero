@@ -1,5 +1,9 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.0.3
+- Added a dedicated mobile reading layout with normal document scrolling and fully visible project content; desktop keeps the existing cinematic pinned layout.
+- Disabled the heavy WebGL scene on mobile-class devices so navigation and content do not depend on mobile GPU support; retained the site's interactive decision controls and responsive navigation.
+
 ## 30 DEC 2026 · V1.0.2
 - Enlarged the EDF-style fan assembly by 1.85× so the rotor, backing disc and rim occupy almost the full visible tail opening, with a small perimeter clearance.
 - Kept the fan as a visual-only concept illustration; no functional propulsion specification was added.
