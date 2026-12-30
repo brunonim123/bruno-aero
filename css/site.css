@@ -126,7 +126,7 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
 .plain{padding-top:clamp(110px,18vh,200px)}
 #contact.plain{padding-top:clamp(24px,4vh,48px)}
 .split{display:grid;grid-template-columns:1fr minmax(280px,420px);gap:24px 64px;align-items:end}
-#socials{background:linear-gradient(90deg,rgba(var(--ba-scrim),.9) 0,rgba(var(--ba-scrim),.72) 45%,rgba(var(--ba-scrim),.12) 80%);padding-bottom:clamp(80px,12vh,140px)}
+#socials{background:linear-gradient(90deg,rgba(var(--ba-scrim),.9) 0,rgba(var(--ba-scrim),.72) 45%,rgba(var(--ba-scrim),.12) 80%);padding-bottom:clamp(220px,35vh,420px)}
 #socials .split{grid-template-columns:minmax(0,640px);}
 .social-list{max-width:640px;margin-top:56px;border-bottom:1px solid var(--ba-line)}
 .social-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0;border-top:1px solid var(--ba-line);transition:border-color .2s,color .2s}
@@ -254,7 +254,7 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
   html.mobile-layout .tag,
   html.mobile-layout .leaders { display:none!important; }
   html.mobile-layout .file { padding:76px 0!important; background:rgba(var(--ba-scrim),.92); }
-  html.mobile-layout #socials { padding:76px 0!important; background:rgba(var(--ba-scrim),.92); }
+  html.mobile-layout #socials { padding:76px 0 220px!important; background:rgba(var(--ba-scrim),.92); }
   html.mobile-layout .plain { padding-top:76px; }
   html.mobile-layout .faq { grid-template-columns:1fr; }
   html.mobile-layout .facts>div { grid-template-columns:1fr; gap:8px; }
