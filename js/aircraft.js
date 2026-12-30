@@ -194,6 +194,7 @@ export async function createAircraft({ points = 26000 } = {}) {
     new THREE.MeshStandardMaterial({ color: 0xb2bdc5, metalness: .9, roughness: .22 })
   );
   edfRotor.add(hubCap);
+  // Keep the rear EDF rotor at its original V1.1.3 position.
   edfRotor.position.x = .018;
   edf.add(edfRotor);
 
@@ -217,7 +218,8 @@ export async function createAircraft({ points = 26000 } = {}) {
   edf.rotation.y = Math.PI;
   const edfForwardRotor = edfForward.children.find(child => child.type === 'Group');
   // The nose points along -X, so +X is aft. Set the rotor aft of its previous forward-biased position, deeper inside the duct.
-  edfForwardRotor.position.x = .035;
+  // Move the forward EDF rotor substantially in the opposite local-X direction from V1.1.4.
+  edfForwardRotor.position.x = -.18;
   group.add(edfForward);
 
   // Illustrative airflow: lines displaced by the body, with a rolled-up vortex over each wing ----------

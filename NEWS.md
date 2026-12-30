@@ -1,5 +1,10 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.5
+- Restored the rear EDF rotor to its original local X position of +0.018.
+- Moved the forward EDF rotor substantially in the opposite local-X direction from V1.1.4, to -0.18. This deliberately separates the two rotor adjustments instead of shifting the rear unit.
+
+
 ## 30 DEC 2026 · V1.1.4
 - Rebuilt the desktop intro-to-launch hand-off as a genuine full-overlay crossfade: the intro layer itself fades away while the launch 3D stage, headline and header appear underneath. Removed the opaque transition panel that could obscure the launch scene.
 - Matched intro removal timing to the completed transition so the overlay is not removed early.
