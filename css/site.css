@@ -273,9 +273,9 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
   .desktop-intro.is-active{visibility:visible;pointer-events:auto}
   .intro-scene{position:absolute;inset:0;visibility:hidden;opacity:0;overflow:hidden;background:#03070c;will-change:opacity,transform}
   .desktop-intro.is-active .intro-scene{animation-play-state:running}
-  .intro-fullscreen{animation:openingScene 15s both;background:radial-gradient(ellipse 70% 52% at 50% 64%,rgba(192,230,248,.92) 0%,rgba(129,184,213,.54) 27%,rgba(35,72,97,.22) 52%,transparent 76%),linear-gradient(180deg,#03070c 0%,#07111b 42%,#182b39 100%)}
-  .intro-identity{animation:identityScene 15s both;background:radial-gradient(ellipse 62% 48% at 50% 48%,rgba(194,231,248,.28),transparent 70%),linear-gradient(180deg,#03070c 0%,#0b1721 52%,#1b3343 100%)}
-  .intro-capabilities{animation:capabilityScene 15s both;background:radial-gradient(ellipse 80% 68% at 50% 46%,rgba(173,218,239,.24),transparent 72%),linear-gradient(180deg,#050a10,#101d28 58%,#1b3445)}
+  .intro-fullscreen{animation:openingScene 12s both;background:radial-gradient(ellipse 70% 52% at 50% 64%,rgba(192,230,248,.92) 0%,rgba(129,184,213,.54) 27%,rgba(35,72,97,.22) 52%,transparent 76%),linear-gradient(180deg,#03070c 0%,#07111b 42%,#182b39 100%)}
+  .intro-identity{animation:identityScene 12s both;background:radial-gradient(ellipse 62% 48% at 50% 48%,rgba(194,231,248,.28),transparent 70%),linear-gradient(180deg,#03070c 0%,#0b1721 52%,#1b3343 100%)}
+  .intro-capabilities{animation:capabilityScene 12s both;background:radial-gradient(ellipse 80% 68% at 50% 46%,rgba(173,218,239,.24),transparent 72%),linear-gradient(180deg,#050a10,#101d28 58%,#1b3445)}
   @keyframes openingScene{0%{visibility:visible;opacity:0;transform:scale(1.035)}3%,29%{opacity:1;transform:scale(1)}34%{opacity:0;transform:scale(.99);visibility:hidden}100%{visibility:hidden;opacity:0}}
   @keyframes identityScene{0%,29%{visibility:hidden;opacity:0}30%{visibility:visible;opacity:0;transform:scale(1.025)}35%,63%{opacity:1;transform:scale(1)}68%{opacity:0;transform:scale(.99);visibility:hidden}100%{visibility:hidden;opacity:0}}
   @keyframes capabilityScene{0%,63%{visibility:hidden;opacity:0}64%{visibility:visible;opacity:0;transform:scale(1.025)}69%,100%{opacity:1;transform:scale(1)}}
@@ -332,7 +332,7 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
   .intro-interface button:hover{background:#e6f5fd;color:#06101a;border-color:#fff;box-shadow:0 0 24px rgba(213,239,252,.24)}
   .intro-interface button span{padding-left:12px;color:#d6effb}
   .intro-progress{position:absolute;z-index:13;left:0;right:0;bottom:0;height:3px;background:rgba(240,249,255,.14)}
-  .intro-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#668fa8,#c7e8f8,#fff);box-shadow:0 0 18px rgba(220,243,253,.48);transform:scaleX(0);transform-origin:left;animation:introProgress 15s linear both;animation-play-state:paused}
+  .intro-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#668fa8,#c7e8f8,#fff);box-shadow:0 0 18px rgba(220,243,253,.48);transform:scaleX(0);transform-origin:left;animation:introProgress 12s linear both;animation-play-state:paused}
   .desktop-intro.is-active .intro-progress span{animation-play-state:running}
   @keyframes introProgress{to{transform:scaleX(1)}}
   .intro-transition-panel{position:absolute;z-index:20;inset:0;pointer-events:none;transform:translateX(100%);background:linear-gradient(110deg,#03070c 0%,#152a39 46%,#d8effa 50%,#03070c 54%,#03070c 100%);background-size:220% 100%}
@@ -384,5 +384,52 @@ main :is(a,button,summary,p,h1,h2,h3,li,blockquote,.countdown){pointer-events:au
   @keyframes launchHeaderReveal{
     from{opacity:0;transform:translateY(-12px)}
     to{opacity:1;transform:translateY(0)}
+  }
+}
+
+
+/* V1.1.2 — softer crossfade, clearer F11 prompt and tighter 12-second intro. */
+@media (min-width:1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .fullscreen-eyebrow{color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.72);letter-spacing:.3em}
+  .fullscreen-command span,
+  .fullscreen-command strong,
+  .fullscreen-subline{color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.72),0 0 22px rgba(220,244,255,.28)}
+  .fullscreen-key{color:#fff;border-color:rgba(255,255,255,.78);background:rgba(3,10,16,.62);box-shadow:0 8px 30px rgba(0,0,0,.28)}
+  .intro-transition-panel{
+    inset:0;
+    transform:none;
+    opacity:0;
+    background:radial-gradient(ellipse at 50% 52%,rgba(185,222,241,.18),transparent 55%),#03070c;
+  }
+  .desktop-intro.is-exiting .intro-transition-panel{
+    animation:softLaunchCrossfade 1.35s cubic-bezier(.65,0,.35,1) both;
+  }
+  @keyframes softLaunchCrossfade{
+    0%{opacity:0}
+    38%{opacity:1}
+    58%{opacity:1}
+    100%{opacity:0}
+  }
+  .desktop-intro.is-exiting .intro-scene{
+    animation:softIntroFade .95s ease both;
+  }
+  @keyframes softIntroFade{
+    from{opacity:1;filter:blur(0)}
+    to{opacity:0;filter:blur(8px)}
+  }
+  html.intro-complete .stage{
+    animation:softStageReveal 1.5s cubic-bezier(.2,.75,.25,1) both;
+  }
+  @keyframes softStageReveal{
+    0%{opacity:0;filter:blur(8px);transform:scale(1.018)}
+    65%{opacity:.85;filter:blur(1px);transform:scale(1.004)}
+    100%{opacity:1;filter:blur(0);transform:scale(1)}
+  }
+  html.intro-complete .pin-hero .hero-copy{
+    animation:softHeroReveal 1.25s .12s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes softHeroReveal{
+    0%{opacity:0;transform:translate3d(0,18px,0);filter:blur(7px)}
+    100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
   }
 }
