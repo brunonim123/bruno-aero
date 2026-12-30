@@ -72,7 +72,7 @@ function drawSteps() {
 }
 
 // Labels joined to points on the 3D models -----------------------------------------------------
-const SLOTS = { 'hsa:nose': [.79, .66], 'hsa:wing': [.24, .76], 'hsa:fins': [.62, .15], 'hsa:core': [.53, .78], 'drone:rotor': [.8, .2], 'drone:board': [.8, .38], 'drone:battery': [.8, .56], 'drone:cam': [.8, .74] };
+const SLOTS = { 'hsa:nose': [.79, .66], 'hsa:wing': [.24, .76], 'hsa:fins': [.62, .15], 'hsa:core': [.53, .78], 'hsa:edf': [.79, .46], 'drone:rotor': [.8, .2], 'drone:board': [.8, .38], 'drone:battery': [.8, .56], 'drone:cam': [.8, .74] };
 const NS = 'http://www.w3.org/2000/svg';
 const labels = $$('[data-anchor]').map(el => {
   const g = document.createElementNS(NS, 'g'), line = document.createElementNS(NS, 'line'), dot = document.createElementNS(NS, 'circle');
