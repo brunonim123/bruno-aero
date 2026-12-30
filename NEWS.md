@@ -1,5 +1,10 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.7
+- Reverted the V1.1.6 rotor-only offset and restored the forward rotor to its centred +0.018 position.
+- Shifted the entire forward EDF visual assembly 1.2 scene units in negative X (towards the aircraft nose); rotor, backing disc and outer lip move together.
+- Rear fan and both fan housings retain their previous placements. Browser/WebGL visual verification is still required.
+
 ## 30 DEC 2026 · V1.1.6
 - Moved the forward EDF-style visual rotor strongly in the opposite local-X direction, from -0.18 to +0.55.
 - Kept the rear rotor at +0.018 and left both duct housings unchanged.
