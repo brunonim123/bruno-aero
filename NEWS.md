@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.14
+- Moved the contact section substantially higher by reducing its top padding again.
+- Increased the space below the FAQ block before the footer wordmark on desktop and mobile.
+- Updated the visible release version and last-updated timestamp.
+
+
 ## 30 DEC 2026 · V1.1.13
 - Moved the contact section content higher by reducing its top spacing.
 - Increased the breathing room between the FAQ block and the footer; tuned the footer gap for mobile screens.
