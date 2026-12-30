@@ -1,5 +1,8 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.0.4
+- Added a 10-second desktop-only cinematic opening sequence: deep-space visuals, the official BRUNO AERO emblem and wordmark, then a stylised rotating Earth scene. Includes a skip control; mobile devices and reduced-motion settings bypass the intro.
+
 ## 30 DEC 2026 · V1.0.3
 - Added a dedicated mobile reading layout with normal document scrolling and fully visible project content; desktop keeps the existing cinematic pinned layout.
 - Disabled the heavy WebGL scene on mobile-class devices so navigation and content do not depend on mobile GPU support; retained the site's interactive decision controls and responsive navigation.

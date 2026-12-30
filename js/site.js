@@ -4,6 +4,25 @@ import { initMotion } from './motion.js';
 const root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const mobileLayout = matchMedia('(max-width: 999px), (pointer: coarse)').matches;
 if (mobileLayout) root.classList.add('mobile-layout');
+const desktopIntro = $('#desktop-intro');
+if (desktopIntro && matchMedia('(min-width:1000px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
+  const skipIntro = $('#intro-skip');
+  let introTimer;
+  const finishIntro = () => {
+    clearTimeout(introTimer);
+    desktopIntro.classList.add('is-exiting');
+    skipIntro?.blur();
+    setTimeout(() => { desktopIntro.remove(); }, 950);
+  };
+  skipIntro?.addEventListener('click', finishIntro);
+  requestAnimationFrame(() => {
+    desktopIntro.classList.add('is-active');
+    if (skipIntro) skipIntro.tabIndex = 0;
+    introTimer = setTimeout(finishIntro, 10000);
+  });
+} else {
+  desktopIntro?.remove();
+}
 root.classList.add('ready');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
