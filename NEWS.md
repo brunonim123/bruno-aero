@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.28
+- Reverted the latest excessive upward-spacing change to the previous V1.1.26 contact-section spacing.
+- Repaired a malformed desktop social-section CSS rule that was breaking stylesheet parsing and could prevent intro and page text animations from running correctly.
+- Restored the prior desktop contact top padding and mobile social/contact spacing while keeping the previous 32px gap after the social links.
+- Updated the visible release version and last-updated timestamp.
+
 ## 30 DEC 2026 · V1.1.27
 - Moved the complete contact, FAQ and footer block further upward by removing the remaining bottom padding after the social section and the extra top padding before contact.
 - Reduced mobile contact top padding from 76px to 32px while preserving spacing within the contact actions, FAQ and footer.
