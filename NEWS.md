@@ -1,5 +1,10 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.0.5
+- Refined the desktop opening sequence from 10 seconds to 6 seconds, with tighter scene timing and a faster, cleaner exit.
+- Re-centred the galaxy, BRUNO AERO emblem and wordmark, and Earth composition around the middle of the screen.
+- Improved depth, atmospheric lighting, subtle surface shading and restrained motion while retaining the official logo, skip control, mobile bypass and reduced-motion support.
+
 ## 30 DEC 2026 · V1.0.4
 - Added a 10-second desktop-only cinematic opening sequence: deep-space visuals, the official BRUNO AERO emblem and wordmark, then a stylised rotating Earth scene. Includes a skip control; mobile devices and reduced-motion settings bypass the intro.
 
