@@ -166,7 +166,7 @@ canvas.addEventListener('pointerdown', e => { if (scene && e.isPrimary && e.butt
 addEventListener('pointermove', e => {
   if (!scene) return;
   scene.st.hover = e.pointerType === 'mouse'; if (scene.st.hover) { scene.st.mx = e.clientX / innerWidth * 2 - 1; scene.st.my = e.clientY / innerHeight * 2 - 1; }
-  if (hold) { const k = 5 / innerWidth, dt = Math.max(1, e.timeStamp - hold.t) / 1000; scene.st.drag = hold.d + (e.clientX - hold.x) * k; scene.st.dragV = clamp((e.clientX - hold.lx) * k / dt, -3, 3); hold.t = e.timeStamp; hold.lx = e.clientX; }
+  if (hold) { const k = 7.5 / innerWidth, dt = Math.max(1, e.timeStamp - hold.t) / 1000; scene.st.drag = hold.d + (e.clientX - hold.x) * k; scene.st.dragV = clamp((e.clientX - hold.lx) * k / dt, -4, 4); hold.t = e.timeStamp; hold.lx = e.clientX; }
 });
 const drop = () => { if (hold) { hold = null; scene.st.holding = false; canvas.style.cursor = ''; } };
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
