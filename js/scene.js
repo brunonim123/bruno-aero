@@ -99,7 +99,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
   const ray = new THREE.Raycaster(), plane = new THREE.Plane(), hit = new THREE.Vector3(), nrm = new THREE.Vector3(), tmp = new THREE.Vector3();
 
   const craftX = track([[at(P, 1), 0], [at(G, .08), -1.9], [at(G, .95), -1.7], [at(H, .02), 0], [HF + .74, 0], [HF + .86, -3], [HF + 1, -70]]);
-  const craftYaw = track([[at(P, 1), 0], [at(G, .08), -.16], [at(G, .95), .1], [at(H, .02), 0], [HF, 0], [HF + .72, .5], [HF + .78, 0]]);
+  const craftYaw = track([[at(P, 1), 0], [at(G, .08), -.28], [at(G, .95), -.12], [at(H, .02), 0], [HF, 0], [HF + .72, .5], [HF + .78, 0]]);
 
   function pose(T, dt) {
     const t = st.time, wide = W / Hh > .95;
