@@ -10,15 +10,16 @@ if (desktopIntro && matchMedia('(min-width:1000px) and (pointer:fine) and (prefe
   let introTimer;
   const finishIntro = () => {
     clearTimeout(introTimer);
+    root.classList.add('intro-complete');
     desktopIntro.classList.add('is-exiting');
     skipIntro?.blur();
-    setTimeout(() => { desktopIntro.remove(); }, 700);
+    setTimeout(() => { desktopIntro.remove(); }, 1100);
   };
   skipIntro?.addEventListener('click', finishIntro);
   requestAnimationFrame(() => {
     desktopIntro.classList.add('is-active');
     if (skipIntro) skipIntro.tabIndex = 0;
-    introTimer = setTimeout(finishIntro, 6000);
+    introTimer = setTimeout(finishIntro, 10000);
   });
 } else {
   desktopIntro?.remove();
