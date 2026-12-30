@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.4
+- Rebuilt the desktop intro-to-launch hand-off as a genuine full-overlay crossfade: the intro layer itself fades away while the launch 3D stage, headline and header appear underneath. Removed the opaque transition panel that could obscure the launch scene.
+- Matched intro removal timing to the completed transition so the overlay is not removed early.
+- Corrected the forward EDF-style visual rotor position aft (positive X, away from the nose) and deeper inside its duct; the prior negative-X offset moved it towards the nose.
+
+
 ## 30 DEC 2026 · V1.1.3
 - Extended the desktop intro-to-launch hand-off into a slow, coordinated crossfade; the departing intro, 3D stage and launch headline now blend over several seconds, with the intro retained until the transition finishes.
 - Made the launch-page audience statement fade away progressively over a longer scroll interval instead of disappearing abruptly.
