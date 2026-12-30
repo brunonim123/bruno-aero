@@ -1,5 +1,15 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.0.8
+- Rebuilt the desktop introduction as three equal five-second chapters, for a total runtime of 15 seconds.
+- Replaced the space/planet sequence and generic slogans with technical aerospace, defence-technology, aerial-systems and engineering language.
+- Reworked the visuals around orthographic linework, engineering data labels, structured capability panels and the official BRUNO AERO mark.
+- Removed gradients, glow, grain, blur, shadows, translucent overlays and opacity fades from the intro. Scenes now use solid launch-palette colour blocks and direct mechanical cuts.
+- Added a hard-edged shutter transition into the launch screen and a transform-only headline movement.
+- Preserved the skip control, F11 hint, desktop-only behaviour, mobile bypass and reduced-motion bypass.
+
+# BRUNO AERO — News
+
 ## 30 DEC 2026 · V1.0.7
 - Extended the desktop opening sequence from 6 to 10 seconds, giving each visual phase more room to breathe.
 - Reworked the intro palette to match the launch screen: deep charcoal, restrained blue-grey, silver and the site's existing typography tokens.
