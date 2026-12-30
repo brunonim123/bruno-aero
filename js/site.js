@@ -13,13 +13,13 @@ if (desktopIntro && matchMedia('(min-width:1000px) and (pointer:fine) and (prefe
     root.classList.add('intro-complete');
     desktopIntro.classList.add('is-exiting');
     skipIntro?.blur();
-    setTimeout(() => { desktopIntro.remove(); }, 1100);
+    setTimeout(() => { desktopIntro.remove(); }, 950);
   };
   skipIntro?.addEventListener('click', finishIntro);
   requestAnimationFrame(() => {
     desktopIntro.classList.add('is-active');
     if (skipIntro) skipIntro.tabIndex = 0;
-    introTimer = setTimeout(finishIntro, 10000);
+    introTimer = setTimeout(finishIntro, 15000);
   });
 } else {
   desktopIntro?.remove();
