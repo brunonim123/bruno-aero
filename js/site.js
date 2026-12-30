@@ -99,7 +99,7 @@ document.addEventListener('click', e => { if (nav.classList.contains('open') && 
 function yFor(id) {
   measure();
   const c = chapters.find(k => k.el.id === id); if (!c) return null;
-  return Math.round(c.top + (c.pinned ? (LAND[id] || 0) * (c.h - vh) : 0));
+  return Math.round(c.top + (mobileLayout ? -header.offsetHeight - 12 : c.pinned ? (LAND[id] || 0) * (c.h - vh) : 0));
 }
 function travel(y, instant) {
   const far = Math.abs(y - scrollY) > vh * 1.2;
