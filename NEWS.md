@@ -1,5 +1,12 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.0.7
+- Extended the desktop opening sequence from 6 to 10 seconds, giving each visual phase more room to breathe.
+- Reworked the intro palette to match the launch screen: deep charcoal, restrained blue-grey, silver and the site's existing typography tokens.
+- Refined the atmospheric layers, orbital graphics, logo presentation and Earth sequence for a cleaner, sharper finish with less blur and visual noise.
+- Added a deliberate hand-off into the launch screen: the intro eases away while the launch headline and supporting content rise into view.
+- Kept the skip control, desktop-only behaviour, mobile bypass and reduced-motion bypass.
+
 ## 30 DEC 2026 · V1.0.6
 - Repositioned the galaxy headline, BRUNO AERO identity and Earth sequence around the vertical centre of the desktop screen.
 - Added a restrained full-screen viewing hint: “For the best experience, press F11 to enter full screen.” with a compact keycap treatment.
