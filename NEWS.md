@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.12
+- Moved the three remaining FAQ questions closer to the contact content by reducing the FAQ top spacing.
+- Removed the dark grey contact-section gradient so the 3D drone scene is no longer tinted behind the footer.
+- Updated the visible release version and last-updated timestamp.
+
+
 ## 30 DEC 2026 · V1.1.11
 - Removed the two launch-date and guarantee FAQ entries to reduce crowding near the footer.
 - Updated the visible release version and last-updated timestamp.
