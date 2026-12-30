@@ -1,5 +1,13 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.3
+- Extended the desktop intro-to-launch hand-off into a slow, coordinated crossfade; the departing intro, 3D stage and launch headline now blend over several seconds, with the intro retained until the transition finishes.
+- Made the launch-page audience statement fade away progressively over a longer scroll interval instead of disappearing abruptly.
+- Inset the forward EDF-style rotor slightly farther into its visual duct.
+- Removed the opaque/grey gradient panels behind the HSA-700 and Drone Guard AI project-file sections so both sit transparently over the page.
+- Added a clear on-screen instruction identifying the Drone Guard AI decision scene as interactive and explaining that selecting an option changes the small drone-group response.
+
+
 ## 30 DEC 2026 · V1.1.2
 - Rotated the rear EDF-style visual assembly 180 degrees so it faces the opposite direction to the forward unit.
 - Replaced the hard-edged shutter exit with a soft dark crossfade, gentle scene fade and blurred launch-stage/hero reveal; automatic and skipped exits still share the same transition.
