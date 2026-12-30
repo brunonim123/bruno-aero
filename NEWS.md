@@ -1,5 +1,11 @@
 # BRUNO AERO — News
 
+## 30 DEC 2026 · V1.1.29
+- Moved the complete FAQ and footer block substantially closer to the contact content by reducing the oversized gap above the FAQ from 160–240px to 48–72px.
+- Kept the FAQ question spacing, footer spacing, intro, animations and all other page content unchanged.
+- Updated the visible release version and last-updated timestamp.
+
+
 ## 30 DEC 2026 · V1.1.28
 - Reverted the latest excessive upward-spacing change to the previous V1.1.26 contact-section spacing.
 - Repaired a malformed desktop social-section CSS rule that was breaking stylesheet parsing and could prevent intro and page text animations from running correctly.
