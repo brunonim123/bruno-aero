@@ -15,7 +15,7 @@ if (desktopIntro && matchMedia('(min-width:1000px) and (pointer:fine) and (prefe
     desktopIntro.classList.add('is-exiting');
     desktopIntro.setAttribute('aria-hidden', 'true');
     skipIntro?.blur();
-    setTimeout(() => { desktopIntro.remove(); }, 3500);
+    setTimeout(() => { desktopIntro.remove(); }, 3600);
   };
   skipIntro?.addEventListener('click', finishIntro);
   requestAnimationFrame(() => {
