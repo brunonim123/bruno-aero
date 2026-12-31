@@ -146,7 +146,7 @@ function easeWheel() {
     wheelRAF = 0;
     return;
   }
-  scrollTo({ top: scrollY + remaining * 0.01, behavior: 'instant' });
+  scrollTo({ top: scrollY + remaining * 0.0025, behavior: 'instant' });
   wheelRAF = requestAnimationFrame(easeWheel);
 }
 if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
