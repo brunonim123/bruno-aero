@@ -81,6 +81,6 @@ export const Film=()=>{
     <Sequence from={1380} durationInFrames={270}><Vision frame={frame-1380}/></Sequence>
     <Sequence from={1650} durationInFrames={150}><End frame={frame-1650}/></Sequence>
     <Audio src={staticFile("audio/film-score.wav")} volume={0.72}/>
-    {staticFile("audio/voiceover.wav") ? <Audio src={staticFile("audio/voiceover.wav")} volume={1}/> : null}
+    {process.env.REMOTION_VOICEOVER === "1" ? <Audio src={staticFile("audio/voiceover.wav")} volume={1}/> : null}
   </AbsoluteFill>;
 };
