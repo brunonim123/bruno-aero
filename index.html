@@ -30,6 +30,7 @@
   <script src="./vendor/gsap.min.js" defer></script>
   <script src="./vendor/ScrollTrigger.min.js" defer></script>
   <script src="./vendor/SplitText.min.js" defer></script>
+  <script src="./js/hsa-controls.js" type="module"></script>
   <script src="./js/site.js" type="module"></script>
 </head>
 <body>
@@ -170,6 +171,54 @@
           <div data-m-item><h3>Work underway</h3><ul><li>Maintaining the digital concept model and design revisions</li><li>Improving the visual presentation and technical documentation</li><li>Studying foundational aerodynamics and design trade-offs at an educational level</li><li>Recording assumptions separately from validated findings</li></ul></div>
           <div data-m-item><h3>Future direction</h3><p>The next stage is a clearer digital engineering portfolio: design rationale, concept comparisons, appropriate simulation learning and a traceable revision history. Any analysis will be labelled as exploratory until independently checked.</p></div>
         </div>
+        <section class="hsa-control-lab" data-hsa-control-lab aria-labelledby="hsa-control-title">
+          <div class="hsa-control-heading">
+            <span class="hsa-control-kicker">INTERACTIVE MODEL STUDY / 01</span>
+            <h3 id="hsa-control-title">Control-surface visualiser</h3>
+            <p>Explore a simplified representation of the aircraft’s movable surfaces. Adjust a control to see the corresponding schematic move.</p>
+          </div>
+          <div class="hsa-control-layout">
+            <div class="hsa-control-visual">
+              <svg class="hsa-control-svg" viewBox="0 0 600 470" role="img" aria-labelledby="hsa-svg-title hsa-svg-desc">
+                <title id="hsa-svg-title">Illustrative aircraft control-surface diagram</title>
+                <desc id="hsa-svg-desc">A simplified top view identifies the ailerons, flaps and rudder, with a side-view inset showing the elevator. The shapes are not the HSA-700 CAD geometry.</desc>
+                <defs><linearGradient id="hsa-airframe-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9eabb5"/><stop offset=".55" stop-color="#52616d"/><stop offset="1" stop-color="#26323b"/></linearGradient></defs>
+                <g class="hsa-diagram-grid" aria-hidden="true"><path d="M20 40H580M20 100H580M20 160H580M20 220H580M20 280H580M20 340H580M20 400H580"/><path d="M60 20V380M120 20V380M180 20V380M240 20V380M300 20V380M360 20V380M420 20V380M480 20V380M540 20V380"/></g>
+                <g class="hsa-planform">
+                  <path class="hsa-airframe" d="M300 22L94 245L158 319L260 274L300 374L340 274L442 319L506 245Z"/>
+                  <path class="hsa-fuselage" d="M300 25C288 94 286 222 292 366L308 366C314 222 312 94 300 25Z"/>
+                  <path class="hsa-hinge" d="M128 258L184 309M472 258L416 309M224 285L286 343M376 285L314 343"/>
+                  <g id="surface-aileron-left" class="hsa-moving-surface"><path d="M128 258L184 309L205 297L153 245Z"/></g>
+                  <g id="surface-aileron-right" class="hsa-moving-surface"><path d="M472 258L416 309L395 297L447 245Z"/></g>
+                  <g id="surface-flap-left" class="hsa-moving-surface"><path d="M224 285L286 343L292 365L252 325Z"/></g>
+                  <g id="surface-flap-right" class="hsa-moving-surface"><path d="M376 285L314 343L308 365L348 325Z"/></g>
+                  <g id="surface-rudder" class="hsa-moving-surface"><path d="M291 314L300 366L309 314Z"/></g>
+                  <path class="hsa-surface-outline" d="M128 258L184 309L205 297M472 258L416 309L395 297M224 285L286 343M376 285L314 343"/>
+                  <text x="95" y="225" class="hsa-svg-label">AILERON</text><text x="390" y="225" class="hsa-svg-label">AILERON</text><text x="222" y="385" class="hsa-svg-label">FLAPS</text><text x="300" y="410" class="hsa-svg-label" text-anchor="middle">RUDDER</text>
+                  <path class="hsa-nose-axis" d="M300 10V0M294 7L300 0L306 7"/>
+                </g>
+                <g class="hsa-elevator-inset" transform="translate(340 18)">
+                  <rect x="0" y="0" width="238" height="116" rx="3"/><text x="14" y="20" class="hsa-inset-title">ELEVATOR / SIDE VIEW</text>
+                  <path class="hsa-side-body" d="M18 70L194 70L218 76L194 82L18 82Z"/><path class="hsa-side-tail" d="M34 70L78 42L112 42L112 50L76 50L52 76Z"/>
+                  <g id="surface-elevator" class="hsa-moving-surface"><path d="M34 70L66 50L78 50L52 76Z"/></g>
+                  <path class="hsa-side-hinge" d="M52 76L78 50"/><text x="16" y="104" class="hsa-svg-label">SCHEMATIC ONLY</text>
+                </g>
+                <text x="300" y="452" class="hsa-svg-caption" text-anchor="middle">ILLUSTRATIVE SURFACE LAYOUT · NOT CAD GEOMETRY</text>
+              </svg>
+              <div class="hsa-control-legend"><span><i class="legend-moving"></i> Movable-surface illustration</span><span><i class="legend-fixed"></i> Fixed reference geometry</span></div>
+            </div>
+            <div class="hsa-control-console" aria-label="Illustrative control panel">
+              <div class="hsa-console-top"><span>CONTROL PANEL</span><span class="hsa-console-status"><i></i> VISUAL MODE</span></div>
+              <label class="hsa-control-row"><span>Elevator</span><output data-surface-readout="elevator" aria-live="polite">NEUTRAL</output><input type="range" min="-100" max="100" value="0" step="1" data-surface-control="elevator" aria-label="Elevator visual position"></label>
+              <label class="hsa-control-row"><span>Ailerons</span><output data-surface-readout="aileron" aria-live="polite">NEUTRAL</output><input type="range" min="-100" max="100" value="0" step="1" data-surface-control="aileron" aria-label="Aileron visual position"></label>
+              <label class="hsa-control-row"><span>Rudder</span><output data-surface-readout="rudder" aria-live="polite">NEUTRAL</output><input type="range" min="-100" max="100" value="0" step="1" data-surface-control="rudder" aria-label="Rudder visual position"></label>
+              <label class="hsa-control-row"><span>Flaps</span><output data-surface-readout="flap" aria-live="polite">NEUTRAL</output><input type="range" min="-100" max="100" value="0" step="1" data-surface-control="flap" aria-label="Flap visual position"></label>
+              <button class="hsa-control-reset" type="button" data-surface-reset>RESET TO NEUTRAL <span>↺</span></button>
+              <p class="hsa-control-status" data-surface-status role="status" aria-live="polite">All illustrated surfaces are neutral.</p>
+            </div>
+          </div>
+          <p class="hsa-control-disclaimer">Educational visualisation only. The sliders move a simplified diagram, not the source CAD mesh. They do not represent real control angles, linkages, actuators, flight behaviour or a working aircraft control system.</p>
+        </section>
         <p class="note" data-m="block">HSA = High-Speed Aircraft. U = Unmanned. 01 = project sequence. V1 = version one. Concept study only; not a flight‑ready design.</p>
       </div>
     </section>
