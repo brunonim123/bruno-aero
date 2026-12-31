@@ -1,0 +1,50 @@
+name: Render BRUNO AERO Film 001
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: film-001/package.json
+
+      - name: Verify the real HSA-700 render is present
+        run: |
+          test -s film-001/public/assets/hsa-700-preview.png || {
+            echo "::error::Add film-001/public/assets/hsa-700-preview.png, rendered from the real HSA-700 U-01 V1 STL in Blender."
+            exit 1
+          }
+
+      - name: Copy the official BA mark
+        run: |
+          mkdir -p film-001/public/brand film-001/public/audio
+          cp assets/bruno-aero-mark.svg film-001/public/brand/bruno-aero-mark.svg
+
+      - name: Install dependencies
+        working-directory: film-001
+        run: npm install
+
+      - name: Render the film
+        working-directory: film-001
+        run: npm run render
+
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: BRUNO-AERO-FILM-001
+          path: film-001/out/BRUNO-AERO-FILM-001.mp4
+          if-no-files-found: error
+          retention-days: 30
