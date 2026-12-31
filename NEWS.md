@@ -1,5 +1,15 @@
 # BRUNO AERO — News
 
+## 31 DEC 2026 · V1.1.37
+- Doubled the desktop mouse-wheel travel distance per wheel input so each gesture covers more page distance.
+- Made the inertial glide substantially slower, with a gentler approach to the destination to reduce the feeling of abrupt or fast movement.
+- Retained native touch scrolling and reduced-motion behaviour; no page content or 3D model geometry changed.
+
+## 31 DEC 2026 · V1.1.36
+- Deepened the desktop inertial wheel glide so movement eases more gradually and carries a longer, softer finish instead of settling quickly.
+- Slowed section entrance motion and increased stagger spacing for a calmer, more deliberate page rhythm.
+- Extended the easing on interactive transitions while preserving native touch scrolling and reduced-motion preferences.
+
 ## 31 DEC 2026 · V1.1.35
 - Added inertial desktop wheel scrolling and smooth anchor-link navigation for a slower, softer, continuous glide; touch scrolling and reduced-motion preferences retain native behaviour.
 - Reduced the 3D scene’s scroll-follow speed so aircraft and scene transitions ease into position more gently.
