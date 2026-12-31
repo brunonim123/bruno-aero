@@ -11,11 +11,11 @@ A 60-second, 9:16 Remotion production project for the first BRUNO AERO brand fil
 - Final BRUNO AERO end card and website destination.
 
 ## One required real asset
-The actual HSA-700 model must be rendered from the user's original STL in Blender. Export a transparent or dark-background PNG at:
+The actual HSA-700 model is rendered automatically from the original STL by Blender in the GitHub Actions workflow. Upload the supplied model to:
 
-`film-001/public/assets/hsa-700-preview.png`
+`film-001/public/models/HSA-700 U-01 V1.stl`
 
-Do not replace it with a generic aircraft. Keep the original model geometry and proportions. A high-resolution 1080 × 1200 or larger render is recommended.
+The Blender script imports the real mesh, preserves its geometry and proportions, applies presentation materials and cinematic lighting, and creates `public/assets/hsa-700-preview.png`. It does not substitute a generic aircraft.
 
 ## Optional narration
 Record the approved narration as a WAV file and add it at:
