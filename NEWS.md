@@ -1,3 +1,9 @@
+## 31 DEC 2026 · V1.1.41
+- Moved the HSA-700 EDF-style fan explanatory callout slightly higher on screen for improved placement.
+- Reduced desktop wheel travel by another factor of ten, from 0.05× to 0.005× the browser-reported wheel delta.
+- Made the easing much more gradual, using 8% of the remaining distance per animation frame for a longer, softer glide.
+- Preserved native touch scrolling and reduced-motion behaviour.
+
 ## 31 DEC 2026 · V1.1.40
 - Reduced desktop wheel travel by a further factor of ten, from 0.5× to 0.05× the browser-reported wheel delta.
 - Added a very short, subtle ease-out (18% of remaining distance per frame) for a gentle finish without restoring the long inertial glide.
