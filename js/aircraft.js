@@ -26,9 +26,6 @@ async function loadModel(url) {
   return { ...m, pos, nor, index, edges };
 }
 
-const NOISE = `
-  float h31(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }`;
-
 export async function createAircraft({ points = 26000 } = {}) {
   const M = await loadModel('./assets/hsa-700.bin');
   const group = new THREE.Group();
@@ -52,12 +49,11 @@ export async function createAircraft({ points = 26000 } = {}) {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
       s.fragmentShader = s.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec3 vObj; uniform float uSolid; uniform vec2 uX; uniform vec3 uEdge; ${NOISE}`)
+        .replace('#include <common>', `#include <common>\nvarying vec3 vObj; uniform float uSolid; uniform vec2 uX; uniform vec3 uEdge; `)
         .replace('#include <clipping_planes_fragment>', `
           float sx = (vObj.x - uX.x) / (uX.y - uX.x);
           float edgeAt = uSolid * 1.12 - .06;
-          float cell = h31(floor(vObj*14.));
-          float d = edgeAt - sx + (cell-.5)*.05;
+          float d = edgeAt - sx;
           if (d < 0.) discard;`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           float glow = smoothstep(.05,0.,d) * step(uSolid,.999);
