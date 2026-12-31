@@ -142,7 +142,7 @@ function glideWheel() {
     scrollTo({ top: wheelTarget, behavior: 'instant' });
     wheelTarget = null; wheelRAF = 0; return;
   }
-  scrollTo({ top: current + remaining * .062, behavior: 'instant' });
+  scrollTo({ top: current + remaining * .035, behavior: 'instant' });
   wheelRAF = requestAnimationFrame(glideWheel);
 }
 if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
@@ -151,7 +151,7 @@ if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) 
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     e.preventDefault();
     if (wheelTarget === null) wheelTarget = scrollY;
-    wheelTarget = clamp(wheelTarget + e.deltaY * unit, 0, root.scrollHeight - innerHeight);
+    wheelTarget = clamp(wheelTarget + e.deltaY * unit * 2, 0, root.scrollHeight - innerHeight);
     if (!wheelRAF) wheelRAF = requestAnimationFrame(glideWheel);
   }, { passive: false });
 }
