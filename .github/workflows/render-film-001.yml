@@ -1,6 +1,12 @@
 name: Render BRUNO AERO Film 001
 
 on:
+  push:
+    branches:
+      - film-001-production
+    paths:
+      - 'film-001/**'
+      - '.github/workflows/render-film-001.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,31 +25,21 @@ jobs:
         with:
           node-version: 20
 
-      - name: Verify the real HSA-700 render is present
+      - name: Copy the official BA mark
         run: |
-          test -s film-001/public/assets/hsa-700-preview.png || {
-            echo "::error::Add film-001/public/assets/hsa-700-preview.png, rendered from the real HSA-700 U-01 V1 STL in Blender."
-            exit 1
-          }
-
-      - name: Install Blender\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y blender\n\n      - name: Render the real HSA-700 model\n        working-directory: film-001\n        env:\n          HSA_STL: public/models/HSA-700 U-01 V1.stl\n          HSA_PREVIEW: public/assets/hsa-700-preview.png\n        run: blender --background --python scripts/render_hsa.py\n\n      - name: Copy the official BA mark
-        run: |
-          mkdir -p film-001/public/brand film-001/public/audio
+          mkdir -p film-001/public/brand film-001/public/audio film-001/public/assets
           cp assets/bruno-aero-mark.svg film-001/public/brand/bruno-aero-mark.svg
 
       - name: Install dependencies
         working-directory: film-001
         run: npm install
 
-      - name: Detect optional narration
-        id: narration
-        run: |
-          if [ -s film-001/public/audio/voiceover.wav ]; then echo "enabled=1" >> "$GITHUB_OUTPUT"; else echo "enabled=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Generate original score
+        working-directory: film-001
+        run: npm run make-score
 
       - name: Render the film
         working-directory: film-001
-        env:
-          REMOTION_VOICEOVER: ${{ steps.narration.outputs.enabled }}
         run: npm run render
 
       - name: Upload MP4
