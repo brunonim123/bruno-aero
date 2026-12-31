@@ -156,6 +156,26 @@ $$('[data-decide]').forEach((b, _, list) => b.addEventListener('click', () => {
   if (scene) scene.st.decision = on ? v : null;
 }));
 
+
+ // HSA-700 conceptual control-surface demonstration
+ const aircraftControlState = { aileronL:0, aileronR:0, elevatorL:0, elevatorR:0, rudder:0, flaps:0 };
+ const controlInputs = $('[data-aircraft-control]');
+ const applyAircraftControls = () => {
+   if (scene) scene.setControlSurfaces(aircraftControlState);
+   controlInputs.forEach(input => {
+     const output = document.querySelector('[data-control-value="' + input.dataset.aircraftControl + '"]');
+     if (output) output.textContent = (input.value > 0 ? '+' : '') + input.value + '%';
+   });
+ };
+ controlInputs.forEach(input => input.addEventListener('input', () => {
+   aircraftControlState[input.dataset.aircraftControl] = Number(input.value)/100;
+   applyAircraftControls();
+ }));
+ $('[data-control-reset]')?.addEventListener('click', () => {
+   controlInputs.forEach(input => { input.value='0'; aircraftControlState[input.dataset.aircraftControl]=0; });
+   applyAircraftControls();
+ });
+
 // Countdown -------------------------------------------------------------------------------------------------------
 const goal = Date.parse('2029-01-01T00:00:00Z'), cells = Object.fromEntries($$('[data-time]').map(e => [e.dataset.time, e]));
 function tick() {
@@ -208,7 +228,7 @@ initMotion();
     const { createScene } = await import('./scene.js');
     const lite = matchMedia('(max-width: 999px), (pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
     const s = await createScene({ canvas, lite, reduced: reduced.matches });
-    s.st.want = s.st.T = readScroll(); scene = s; window.__flight = s;
+    s.st.want = s.st.T = readScroll(); scene = s; s.setControlSurfaces(aircraftControlState); window.__flight = s;
     requestAnimationFrame(() => stage.classList.add('live'));
     canvas.addEventListener('webglcontextlost', () => { scene = null; root.classList.add('no-3d'); });
   } catch (err) { console.warn('3D view unavailable:', err.message); root.classList.add('no-3d'); }

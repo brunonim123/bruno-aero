@@ -199,5 +199,5 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     flag: [null, swarm.flagPos],
   };
   const anchor = (id, out) => project(anchors[id][1], anchors[id][0], out);
-  return { st, frame, anchor, resize, project, craft, drone, craftRig, droneRig, swarm, renderer, camera, pose, composer, at, get size() { return [W, Hh]; }, get dpr() { return dpr; } };
+  return { st, frame, anchor, resize, project, craft, setControlSurfaces: craft.setControls, drone, craftRig, droneRig, swarm, renderer, camera, pose, composer, at, get size() { return [W, Hh]; }, get dpr() { return dpr; } };
 }
