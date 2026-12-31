@@ -33,9 +33,9 @@ const HSA=({frame})=><Base frame={frame}>
   <Kicker>PROJECT 02  /  CONCEPT STUDY</Kicker>
   <Title top={300} size={82}>HSA-700</Title>
   <div style={{position:"absolute",top:410,left:0,right:0,textAlign:"center",fontFamily:"monospace",fontSize:32,letterSpacing:6,color:C.silver}}>U-01 V1</div>
-  <Img src={staticFile("assets/hsa-700-preview.png")} style={{position:"absolute",top:560,left:45,width:990,height:920,objectFit:"contain",filter:"drop-shadow(0 30px 65px rgba(0,0,0,.8))"}}/>
-  <div style={{position:"absolute",top:1510,left:60,right:60,textAlign:"center",fontFamily:"monospace",fontSize:22,letterSpacing:2,color:C.silver}}>HIGH-SPEED AIRCRAFT CONCEPT STUDY</div>
-  <Footer>HSA-700 U-01 V1  /  CONCEPTUAL DEVELOPMENT</Footer>
+  <Img src={staticFile("assets/hsa-700-concept.svg")} style={{position:"absolute",top:560,left:45,width:990,height:920,objectFit:"contain",filter:"drop-shadow(0 30px 65px rgba(0,0,0,.8))"}}/>
+  <div style={{position:"absolute",top:1510,left:60,right:60,textAlign:"center",fontFamily:"monospace",fontSize:22,letterSpacing:2,color:C.silver}}>HIGH-SPEED AIRCRAFT / CONCEPT VISUALISATION</div>
+  <Footer>ILLUSTRATIVE SILHOUETTE  /  NOT THE SOURCE MODEL</Footer>
 </Base>;
 const Dashboard=()=> <div style={{position:"absolute",top:520,left:58,right:58,bottom:260,border:"1px solid rgba(146,174,199,.4)",background:"linear-gradient(145deg,rgba(16,28,41,.97),rgba(5,10,16,.97))",padding:28,boxShadow:"0 30px 90px rgba(0,0,0,.55)"}}>
   <div style={{display:"flex",justifyContent:"space-between",fontFamily:"monospace",fontSize:18,color:C.silver,letterSpacing:2,borderBottom:"1px solid "+C.line,paddingBottom:20}}><span>DG / VISUAL RESEARCH</span><span>DEMO VIEW</span></div>
