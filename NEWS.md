@@ -1,3 +1,8 @@
+## 31 DEC 2026 · V1.1.48
+- Reverted the HSA-700 interactive control-surface addition after it caused a JavaScript initialisation failure.
+- Restored the aircraft model, scene wiring, page markup and styles to the V1.1.45 state while preserving the earlier website and scrolling updates.
+- Removed the associated control-panel code and geometry; this rollback prioritises restoring the previously working site experience.
+
 ## 31 DEC 2026 · V1.1.47
 - Fixed a page-initialisation error in the HSA-700 control-panel setup: the slider selector now returns the full set of controls instead of a single element.
 - Restored execution of the remaining site initialisation, including countdown, navigation interactions and the 3D-scene startup path.
