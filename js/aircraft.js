@@ -260,40 +260,6 @@ export async function createAircraft({ points = 26000 } = {}) {
   vortex.material.uniforms.uBase.value = .3; vortex.material.uniforms.uHot.value.set('#ffffff');
   // Airflow ribbons are intentionally not attached to the aircraft scene.
 
-
-  // Conceptual movable control-surface overlays; not validated flight-control geometry.
-  const controlMaterial = new THREE.MeshPhysicalMaterial({ color: 0x77848d, metalness: .78, roughness: .34, clearcoat: .55, clearcoatRoughness: .28, side: THREE.DoubleSide });
-  const hingeMaterial = new THREE.MeshStandardMaterial({ color: 0x26323b, metalness: .72, roughness: .42 });
-  const makePanel = ({ x, y, z, span, chord, plane = 'wing' }) => {
-    const pivot = new THREE.Group(); pivot.position.set(x, y, z);
-    const shape = new THREE.Shape(); shape.moveTo(0, -span*.5); shape.lineTo(chord*.88, -span*.5); shape.lineTo(chord, span*.5); shape.lineTo(0, span*.5); shape.closePath();
-    const geometry = new THREE.ShapeGeometry(shape, 2); if (plane === 'wing') geometry.rotateX(Math.PI/2);
-    const panel = new THREE.Mesh(geometry, controlMaterial); panel.position.y = plane === 'wing' ? .012 : 0; pivot.add(panel);
-    const outline = new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: 0x1b2831, transparent: true, opacity: .9 })); outline.position.copy(panel.position); pivot.add(outline);
-    const hinge = new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,span*.94,10), hingeMaterial); if (plane === 'wing') hinge.rotation.x=Math.PI/2; hinge.position.set(0,.008,0); pivot.add(hinge);
-    group.add(pivot); return pivot;
-  };
-  const controls = {
-    aileronL: makePanel({x:1.35,y:.18,z:-2.05,span:.82,chord:.48}),
-    aileronR: makePanel({x:1.35,y:.18,z:2.05,span:.82,chord:.48}),
-    flapL: makePanel({x:1.05,y:.17,z:-.88,span:.72,chord:.58}),
-    flapR: makePanel({x:1.05,y:.17,z:.88,span:.72,chord:.58}),
-    elevatorL: makePanel({x:4.02,y:.19,z:-.48,span:.52,chord:.4}),
-    elevatorR: makePanel({x:4.02,y:.19,z:.48,span:.52,chord:.4}),
-    rudderL: makePanel({x:4.22,y:.42,z:-1.18,span:.64,chord:.34,plane:'fin'}),
-    rudderR: makePanel({x:4.22,y:.42,z:1.18,span:.64,chord:.34,plane:'fin'}),
-  };
-  const setControls = ({aileronL=0,aileronR=0,elevatorL=0,elevatorR=0,rudder=0,flaps=0}={}) => {
-    controls.aileronL.rotation.z = -clamp(aileronL,-1,1)*.22;
-    controls.aileronR.rotation.z = clamp(aileronR,-1,1)*.22;
-    controls.elevatorL.rotation.z = -clamp(elevatorL,-1,1)*.2;
-    controls.elevatorR.rotation.z = clamp(elevatorR,-1,1)*.2;
-    controls.rudderL.rotation.y = -clamp(rudder,-1,1)*.2;
-    controls.rudderR.rotation.y = -clamp(rudder,-1,1)*.2;
-    controls.flapL.rotation.z = -clamp(flaps,0,1)*.32;
-    controls.flapR.rotation.z = clamp(flaps,0,1)*.32;
-  };
-
   const anchors = {
     nose: new THREE.Vector3(-4.1, .05, -.1), wing: new THREE.Vector3(2.9, 0, -1.75),
     fins: new THREE.Vector3(3.85, .85, 1.33), core: new THREE.Vector3(-.55, .05, -.36),
@@ -301,7 +267,7 @@ export async function createAircraft({ points = 26000 } = {}) {
   };
 
   return {
-    group, parts, uni, cloud, edf, edfForward, edfRotor, edfForwardRotor, anchors, flow, vortex, ribbons: [flow, vortex], skin, M, setControls,
+    group, parts, uni, cloud, edf, edfForward, edfRotor, edfForwardRotor, anchors, flow, vortex, ribbons: [flow, vortex], skin, M,
     set({ gather = 1, points = 0, draw = 0, lines = 0, solid = 1, explode = 0, time = 0, flowA = 0, vortA = 0, flowHead = 1 }) {
       uni.uDraw.value = draw; uni.uLines.value = lines; uni.uSolid.value = solid;
       cloud.material.uniforms.uGather.value = gather; cloud.material.uniforms.uAlpha.value = points; cloud.visible = points > .005;
