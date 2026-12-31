@@ -134,15 +134,29 @@ function travel(y, instant) {
   setTimeout(() => { scrollTo({ top: y, behavior: 'instant' }); scene.st.T = scene.st.want = readScroll(); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('cut'))); }, 230);
 }
 
-// Desktop wheel input is deliberately direct: no interpolation, inertia or glide.
-// A reduced wheel multiplier makes each physical wheel gesture travel less distance.
+// Desktop wheel input uses one-tenth of the previous travel distance with a very
+// short, subtle ease-out. This is deliberately not a long inertial glide.
+let wheelTarget = null, wheelRAF = 0;
+function easeWheel() {
+  if (wheelTarget === null) { wheelRAF = 0; return; }
+  const remaining = wheelTarget - scrollY;
+  if (Math.abs(remaining) < 0.65) {
+    scrollTo({ top: wheelTarget, behavior: 'instant' });
+    wheelTarget = null;
+    wheelRAF = 0;
+    return;
+  }
+  scrollTo({ top: scrollY + remaining * 0.18, behavior: 'instant' });
+  wheelRAF = requestAnimationFrame(easeWheel);
+}
 if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaY) < .5) return;
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     e.preventDefault();
-    const next = clamp(scrollY + e.deltaY * unit * 0.5, 0, root.scrollHeight - innerHeight);
-    scrollTo({ top: next, behavior: 'instant' });
+    if (wheelTarget === null) wheelTarget = scrollY;
+    wheelTarget = clamp(wheelTarget + e.deltaY * unit * 0.05, 0, root.scrollHeight - innerHeight);
+    if (!wheelRAF) wheelRAF = requestAnimationFrame(easeWheel);
   }, { passive: false });
 }
 document.addEventListener('click', e => {
