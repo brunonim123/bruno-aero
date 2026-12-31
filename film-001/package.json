@@ -1,0 +1,14 @@
+{
+  "name": "bruno-aero-film-001",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "make-score": "node scripts/make-score.mjs",
+    "render": "npm run make-score && remotion render src/index.jsx BrunoAeroFilm001 out/BRUNO-AERO-FILM-001.mp4 --codec h264 --crf 18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.300",
+    "remotion": "4.0.300"
+  },
+  "devDependencies": {}
+}
