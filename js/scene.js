@@ -120,7 +120,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     const shown = T < HF + 1 || end; craftRig.visible = shown;
     if (shown) {
       craft.set({ gather: ga, points: pts, draw: dr, lines, solid, explode, time: t,
-        flowA: Math.max(flowIn * flowOut * .8, end ? .14 : 0), vortA: smooth(T, at(H, .76), at(H, .9)) * flowOut, flowHead: T > H && T < HF ? flowIn : 1 });
+        flowA: 0, vortA: 0, flowHead: 1 });
       const calm = 1 - Math.max(explode, inPromise ? 1 : 0);
       craftRig.position.set(end ? 0 : craftX(T), Math.sin(t * .5) * .09 * calm + (T > G - .1 && T < H ? smooth(T, G - .1, at(G, .08)) * (1 - smooth(T, at(G, .95), at(H, .02))) * .75 : 0), T > G - .2 && T < H ? smooth(T, G - .1, at(G, .08)) * (1 - smooth(T, at(G, .95), at(H, .02))) * 2.4 : 0);
       craftRig.rotation.set(Math.sin(t * .37) * .035 * calm - go * .5 * (1 - smooth(T, HF + .9, HF + 1)), craftYaw(end ? CT : T) + (T < HF + .6 || end ? st.drag : 0), Math.sin(t * .31) * .018 * calm + go * .04);
