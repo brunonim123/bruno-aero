@@ -258,7 +258,7 @@ export async function createAircraft({ points = 26000 } = {}) {
   }
   const vortex = ribbons(vort, { width: 1.7 });
   vortex.material.uniforms.uBase.value = .3; vortex.material.uniforms.uHot.value.set('#ffffff');
-  group.add(flow, vortex);
+  // Airflow ribbons are intentionally not attached to the aircraft scene.
 
   const anchors = {
     nose: new THREE.Vector3(-4.1, .05, -.1), wing: new THREE.Vector3(2.9, 0, -1.75),
