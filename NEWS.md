@@ -1,3 +1,8 @@
+## 31 DEC 2026 · V1.1.40
+- Reduced desktop wheel travel by a further factor of ten, from 0.5× to 0.05× the browser-reported wheel delta.
+- Added a very short, subtle ease-out (18% of remaining distance per frame) for a gentle finish without restoring the long inertial glide.
+- Kept touch scrolling, reduced-motion behaviour and long-distance chapter cuts unchanged.
+
 ## 31 DEC 2026 · V1.1.39
 - Removed the custom desktop inertial wheel-glide loop completely; wheel input now moves directly with no interpolation or momentum.
 - Reduced desktop wheel travel to 0.5× the browser-reported wheel delta for slower, controlled scrolling.
