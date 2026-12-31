@@ -124,35 +124,25 @@ function yFor(id) {
   return Math.round(c.top + (mobileLayout ? -header.offsetHeight - 12 : c.pinned ? (LAND[id] || 0) * (c.h - vh) : 0));
 }
 function travel(y, instant) {
-  if (wheelRAF) cancelAnimationFrame(wheelRAF);
-  wheelRAF = 0; wheelTarget = null;
   const far = Math.abs(y - scrollY) > vh * 1.2;
-  if (instant || reduced.matches || !scene) { scrollTo({ top: y, behavior: 'instant' }); if (scene) scene.st.T = readScroll(); return; }
-  if (!far) { scrollTo({ top: y, behavior: 'smooth' }); return; }
+  if (instant || reduced.matches || !scene || !far) {
+    scrollTo({ top: y, behavior: 'instant' });
+    if (scene) scene.st.T = readScroll();
+    return;
+  }
   stage.classList.add('cut');
   setTimeout(() => { scrollTo({ top: y, behavior: 'instant' }); scene.st.T = scene.st.want = readScroll(); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('cut'))); }, 230);
 }
 
-// Desktop wheel input gets a restrained inertial glide; touch and reduced-motion keep native scrolling.
-let wheelTarget = null, wheelRAF = 0;
-function glideWheel() {
-  if (wheelTarget === null) { wheelRAF = 0; return; }
-  const current = scrollY, remaining = wheelTarget - current;
-  if (Math.abs(remaining) < .45) {
-    scrollTo({ top: wheelTarget, behavior: 'instant' });
-    wheelTarget = null; wheelRAF = 0; return;
-  }
-  scrollTo({ top: current + remaining * .0035, behavior: 'instant' });
-  wheelRAF = requestAnimationFrame(glideWheel);
-}
+// Desktop wheel input is deliberately direct: no interpolation, inertia or glide.
+// A reduced wheel multiplier makes each physical wheel gesture travel less distance.
 if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
   addEventListener('wheel', e => {
     if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaY) < .5) return;
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     e.preventDefault();
-    if (wheelTarget === null) wheelTarget = scrollY;
-    wheelTarget = clamp(wheelTarget + e.deltaY * unit * 2, 0, root.scrollHeight - innerHeight);
-    if (!wheelRAF) wheelRAF = requestAnimationFrame(glideWheel);
+    const next = clamp(scrollY + e.deltaY * unit * 0.5, 0, root.scrollHeight - innerHeight);
+    scrollTo({ top: next, behavior: 'instant' });
   }, { passive: false });
 }
 document.addEventListener('click', e => {
