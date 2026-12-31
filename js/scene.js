@@ -161,7 +161,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     if (ph) { [sx, sy] = phoneShift(T); fov = Math.min(74, fov * lerp(1.95, 1.3, clamp((W / Hh - .45) / .5))); if (T > at(M, 0) - .1 && T < CT) fov = Math.min(80, fov * 1.05);
       const [b0] = phoneBack(T), b = lerp(b0, 1, clamp((W / Hh - .5) / .35)); x = tx + (x - tx) * b; if (y > 0) y = ty + (y - ty) * b; z = tz + (z - tz) * b; }
     else if (W / Hh < 1.45) fov *= lerp(1.32, 1, (W / Hh - .95) / .5);
-    const par = reduced ? 0 : 1; x += st.px * .85 * par; y += -st.py * .55 * par;
+    const par = reduced ? 0 : 1; x += st.px * 1.18 * par; y += -st.py * .88 * par;
     camera.position.set(x, y, z); camera.fov = fov; camera.lookAt(tx, ty, tz);
     camera.setViewOffset(W, Hh, -sx * W, sy * Hh, W, Hh); camera.updateMatrixWorld();
   }
@@ -175,10 +175,10 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
   function frame(now) {
     const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)), raw = now - last; last = now;
     if (!reduced) st.time += dt;
-    if (reduced) st.T = st.want; else st.T += (st.want - st.T) * (1 - Math.exp(-Math.min(raw / 1000, 1) * 7.5));
+    if (reduced) st.T = st.want; else st.T += (st.want - st.T) * (1 - Math.exp(-Math.min(raw / 1000, 1) * 4.6));
     if (Math.abs(st.want - st.T) < .00002) st.T = st.want;
-    st.drag += st.dragV * dt; st.dragV *= Math.exp(-dt * 2.4); if (!st.holding) st.drag *= Math.exp(-dt * .55);
-    st.px += (st.mx - st.px) * (1 - Math.exp(-dt * 5)); st.py += (st.my - st.py) * (1 - Math.exp(-dt * 5));
+    st.drag += st.dragV * dt; st.dragV *= Math.exp(-dt * 2.0); if (!st.holding) st.drag *= Math.exp(-dt * .72);
+    st.px += (st.mx - st.px) * (1 - Math.exp(-dt * 3.8)); st.py += (st.my - st.py) * (1 - Math.exp(-dt * 3.8));
     pose(st.T, dt);
     if (st.hover && st.T > S && st.T < DF && !reduced) {
       ray.setFromCamera({ x: st.mx, y: -st.my }, camera); camera.getWorldDirection(nrm); plane.setFromNormalAndCoplanarPoint(nrm, tmp.set(0, -1, st.T > at(S, .5) ? -6 : -3)); st.pointer = ray.ray.intersectPlane(plane, hit);

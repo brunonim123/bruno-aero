@@ -124,11 +124,36 @@ function yFor(id) {
   return Math.round(c.top + (mobileLayout ? -header.offsetHeight - 12 : c.pinned ? (LAND[id] || 0) * (c.h - vh) : 0));
 }
 function travel(y, instant) {
+  if (wheelRAF) cancelAnimationFrame(wheelRAF);
+  wheelRAF = 0; wheelTarget = null;
   const far = Math.abs(y - scrollY) > vh * 1.2;
   if (instant || reduced.matches || !scene) { scrollTo({ top: y, behavior: 'instant' }); if (scene) scene.st.T = readScroll(); return; }
   if (!far) { scrollTo({ top: y, behavior: 'smooth' }); return; }
   stage.classList.add('cut');
   setTimeout(() => { scrollTo({ top: y, behavior: 'instant' }); scene.st.T = scene.st.want = readScroll(); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('cut'))); }, 230);
+}
+
+// Desktop wheel input gets a restrained inertial glide; touch and reduced-motion keep native scrolling.
+let wheelTarget = null, wheelRAF = 0;
+function glideWheel() {
+  if (wheelTarget === null) { wheelRAF = 0; return; }
+  const current = scrollY, remaining = wheelTarget - current;
+  if (Math.abs(remaining) < .8) {
+    scrollTo({ top: wheelTarget, behavior: 'instant' });
+    wheelTarget = null; wheelRAF = 0; return;
+  }
+  scrollTo({ top: current + remaining * .105, behavior: 'instant' });
+  wheelRAF = requestAnimationFrame(glideWheel);
+}
+if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaY) < .5) return;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    e.preventDefault();
+    if (wheelTarget === null) wheelTarget = scrollY;
+    wheelTarget = clamp(wheelTarget + e.deltaY * unit, 0, root.scrollHeight - innerHeight);
+    if (!wheelRAF) wheelRAF = requestAnimationFrame(glideWheel);
+  }, { passive: false });
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -166,7 +191,7 @@ canvas.addEventListener('pointerdown', e => { if (scene && e.isPrimary && e.butt
 addEventListener('pointermove', e => {
   if (!scene) return;
   scene.st.hover = e.pointerType === 'mouse'; if (scene.st.hover) { scene.st.mx = e.clientX / innerWidth * 2 - 1; scene.st.my = e.clientY / innerHeight * 2 - 1; }
-  if (hold) { const k = 7.5 / innerWidth, dt = Math.max(1, e.timeStamp - hold.t) / 1000; scene.st.drag = hold.d + (e.clientX - hold.x) * k; scene.st.dragV = clamp((e.clientX - hold.lx) * k / dt, -4, 4); hold.t = e.timeStamp; hold.lx = e.clientX; }
+  if (hold) { const k = 10.5 / innerWidth, dt = Math.max(1, e.timeStamp - hold.t) / 1000; scene.st.drag = hold.d + (e.clientX - hold.x) * k; scene.st.dragV = clamp((e.clientX - hold.lx) * k / dt, -5.5, 5.5); hold.t = e.timeStamp; hold.lx = e.clientX; }
 });
 const drop = () => { if (hold) { hold = null; scene.st.holding = false; canvas.style.cursor = ''; } };
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
