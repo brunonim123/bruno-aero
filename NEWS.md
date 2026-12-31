@@ -1,3 +1,8 @@
+## 31 DEC 2026 · V1.1.49
+- Removed the per-cell procedural noise from the HSA-700 surface reveal shader, which could create unwanted square-like patches across the aircraft mesh.
+- Kept the original CAD geometry, component separation, materials and reveal animation; the surface now reveals continuously without random cell cut-outs.
+- Updated the visible release version and last-updated timestamp.
+
 ## 31 DEC 2026 · V1.1.48
 - Reverted the HSA-700 interactive control-surface addition after it caused a JavaScript initialisation failure.
 - Restored the aircraft model, scene wiring, page markup and styles to the V1.1.45 state while preserving the earlier website and scrolling updates.
