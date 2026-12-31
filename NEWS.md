@@ -1,7 +1,7 @@
 # BRUNO AERO — News
 
 ## 31 DEC 2026 · V1.1.35
-- Added smooth anchor-link scrolling and refined the website’s motion timing for a slower, softer, more continuous glide.
+- Added inertial desktop wheel scrolling and smooth anchor-link navigation for a slower, softer, continuous glide; touch scrolling and reduced-motion preferences retain native behaviour.
 - Reduced the 3D scene’s scroll-follow speed so aircraft and scene transitions ease into position more gently.
 - Increased mouse drag sensitivity and camera parallax while smoothing pointer follow-through for a more responsive, controlled interactive feel.
 - Preserved reduced-motion support, mobile reading mode and the existing cinematic chapter structure.
