@@ -124,6 +124,8 @@ function yFor(id) {
   return Math.round(c.top + (mobileLayout ? -header.offsetHeight - 12 : c.pinned ? (LAND[id] || 0) * (c.h - vh) : 0));
 }
 function travel(y, instant) {
+  if (wheelRAF) cancelAnimationFrame(wheelRAF);
+  wheelRAF = 0; wheelTarget = null;
   const far = Math.abs(y - scrollY) > vh * 1.2;
   if (instant || reduced.matches || !scene) { scrollTo({ top: y, behavior: 'instant' }); if (scene) scene.st.T = readScroll(); return; }
   if (!far) { scrollTo({ top: y, behavior: 'smooth' }); return; }
