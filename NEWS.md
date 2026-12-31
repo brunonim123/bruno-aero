@@ -1,3 +1,10 @@
+## 31 DEC 2026 · V1.1.42
+- Made desktop wheel easing exceptionally gradual, using 0.25% of the remaining distance per animation frame for a much longer, softer glide (four times slower easing than the initial V1.1.42 change).
+- Kept the very low 0.005× wheel-travel multiplier; native touch scrolling and reduced-motion behaviour remain unchanged.
+
+- Extended the desktop wheel-scroll glide substantially by reducing the easing step from 8% to 1% of the remaining distance per animation frame, creating a much longer, softer deceleration.
+- Preserved the ultra-low 0.005× wheel-travel multiplier, native touch scrolling and reduced-motion behaviour.
+
 ## 31 DEC 2026 · V1.1.41
 - Moved the HSA-700 EDF-style fan explanatory callout slightly higher on screen for improved placement.
 - Reduced desktop wheel travel by another factor of ten, from 0.05× to 0.005× the browser-reported wheel delta.
