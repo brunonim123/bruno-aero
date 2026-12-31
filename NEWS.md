@@ -1,3 +1,8 @@
+## 31 DEC 2026 · V1.1.44
+- Prevented late page-load, font-load and 3D initialisation callbacks from repeatedly forcing the page back to its URL hash.
+- Initial deep links now settle only once, and normal visitor navigation takes priority immediately.
+- Kept standard native browser scrolling and normal back/forward hash navigation.
+
 ## 31 DEC 2026 · V1.1.43
 - Restored standard browser desktop mouse-wheel scrolling by removing the custom wheel interception, ultra-low travel multiplier and extended inertial glide.
 - Kept native touch scrolling, reduced-motion support, chapter navigation and the existing page content unchanged.
