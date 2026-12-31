@@ -134,31 +134,7 @@ function travel(y, instant) {
   setTimeout(() => { scrollTo({ top: y, behavior: 'instant' }); scene.st.T = scene.st.want = readScroll(); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('cut'))); }, 230);
 }
 
-// Desktop wheel input keeps the deliberately tiny travel distance, with a much
-// longer, softer inertial glide that gradually settles at the wheel target.
-let wheelTarget = null, wheelRAF = 0;
-function easeWheel() {
-  if (wheelTarget === null) { wheelRAF = 0; return; }
-  const remaining = wheelTarget - scrollY;
-  if (Math.abs(remaining) < 0.65) {
-    scrollTo({ top: wheelTarget, behavior: 'instant' });
-    wheelTarget = null;
-    wheelRAF = 0;
-    return;
-  }
-  scrollTo({ top: scrollY + remaining * 0.0025, behavior: 'instant' });
-  wheelRAF = requestAnimationFrame(easeWheel);
-}
-if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
-  addEventListener('wheel', e => {
-    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaY) < .5) return;
-    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
-    e.preventDefault();
-    if (wheelTarget === null) wheelTarget = scrollY;
-    wheelTarget = clamp(wheelTarget + e.deltaY * unit * 0.005, 0, root.scrollHeight - innerHeight);
-    if (!wheelRAF) wheelRAF = requestAnimationFrame(easeWheel);
-  }, { passive: false });
-}
+// Desktop scrolling uses the browser's native wheel behaviour; no custom glide or travel scaling.
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   const id = a.getAttribute('href').slice(1); if (id === 'main') return;

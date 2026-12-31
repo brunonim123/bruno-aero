@@ -1,3 +1,7 @@
+## 31 DEC 2026 · V1.1.43
+- Restored standard browser desktop mouse-wheel scrolling by removing the custom wheel interception, ultra-low travel multiplier and extended inertial glide.
+- Kept native touch scrolling, reduced-motion support, chapter navigation and the existing page content unchanged.
+
 ## 31 DEC 2026 · V1.1.42
 - Made desktop wheel easing exceptionally gradual, using 0.25% of the remaining distance per animation frame for a much longer, softer glide (four times slower easing than the initial V1.1.42 change).
 - Kept the very low 0.005× wheel-travel multiplier; native touch scrolling and reduced-motion behaviour remain unchanged.
