@@ -142,7 +142,7 @@ function glideWheel() {
     scrollTo({ top: wheelTarget, behavior: 'instant' });
     wheelTarget = null; wheelRAF = 0; return;
   }
-  scrollTo({ top: current + remaining * .035, behavior: 'instant' });
+  scrollTo({ top: current + remaining * .0035, behavior: 'instant' });
   wheelRAF = requestAnimationFrame(glideWheel);
 }
 if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
