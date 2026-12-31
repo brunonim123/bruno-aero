@@ -1,4 +1,8 @@
 ## 31 DEC 2026 · V1.1.42
+- Kept the ultra-low desktop wheel travel setting and extended the easing into a much longer, softer glide, using 1% of the remaining distance per animation frame instead of 8%.
+- Preserved native touch scrolling and reduced-motion behaviour.
+
+## 31 DEC 2026 · V1.1.42
 - Extended the desktop wheel-scroll glide substantially by reducing the easing step from 8% to 1% of the remaining distance per animation frame, creating a much longer, softer deceleration.
 - Preserved the ultra-low 0.005× wheel-travel multiplier, native touch scrolling and reduced-motion behaviour.
 
