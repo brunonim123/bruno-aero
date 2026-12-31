@@ -1,3 +1,7 @@
+## 31 DEC 2026 · V1.1.38
+- Reduced the desktop inertial wheel-glide interpolation factor from 0.035 to 0.0035, making the glide approximately ten times more gradual.
+- Preserved the existing doubled wheel-travel distance, native touch scrolling and reduced-motion behaviour.
+
 # BRUNO AERO — News
 
 ## 31 DEC 2026 · V1.1.37
