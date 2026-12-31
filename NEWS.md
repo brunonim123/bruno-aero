@@ -1,3 +1,7 @@
+## 31 DEC 2026 · V1.1.46
+- Added an interactive HSA-700 control-surface visualiser with elevator, aileron, rudder and flap sliders plus a neutral reset.
+- Added a labelled schematic aircraft view and accessible live status readouts; the panel animates illustrative surfaces only and does not modify the source CAD mesh or represent a flight-control system.
+
 ## 31 DEC 2026 · V1.1.45
 - Removed the aircraft airflow and wing-vortex ribbon visuals from the scene so the HSA-700 is shown without wind streaks.
 - Increased the opening cloud-deck movement to create a stronger sense of forward speed, while keeping the aircraft motion subtle and natural.
