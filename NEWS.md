@@ -1,3 +1,8 @@
+## 31 DEC 2026 · V1.1.47
+- Fixed a page-initialisation error in the HSA-700 control-panel setup: the slider selector now returns the full set of controls instead of a single element.
+- Restored execution of the remaining site initialisation, including countdown, navigation interactions and the 3D-scene startup path.
+- Kept the control-panel behaviour and aircraft concept geometry unchanged.
+
 ## 31 DEC 2026 · V1.1.46
 - Added illustrative movable aileron, elevator, rudder and flap surfaces to the HSA-700 website model, with visible hinge lines and a restrained metallic finish.
 - Added an interactive control panel with independent left/right aileron and elevator sliders, rudder and flap controls, live position readouts and a neutral reset.
