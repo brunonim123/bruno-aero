@@ -134,8 +134,8 @@ function travel(y, instant) {
   setTimeout(() => { scrollTo({ top: y, behavior: 'instant' }); scene.st.T = scene.st.want = readScroll(); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('cut'))); }, 230);
 }
 
-// Desktop wheel input uses one-tenth of the previous travel distance with a very
-// short, subtle ease-out. This is deliberately not a long inertial glide.
+// Desktop wheel input keeps the deliberately tiny travel distance, with a much
+// longer, softer inertial glide that gradually settles at the wheel target.
 let wheelTarget = null, wheelRAF = 0;
 function easeWheel() {
   if (wheelTarget === null) { wheelRAF = 0; return; }
@@ -146,7 +146,7 @@ function easeWheel() {
     wheelRAF = 0;
     return;
   }
-  scrollTo({ top: scrollY + remaining * 0.08, behavior: 'instant' });
+  scrollTo({ top: scrollY + remaining * 0.01, behavior: 'instant' });
   wheelRAF = requestAnimationFrame(easeWheel);
 }
 if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
