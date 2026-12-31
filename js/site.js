@@ -130,6 +130,29 @@ function travel(y, instant) {
   stage.classList.add('cut');
   setTimeout(() => { scrollTo({ top: y, behavior: 'instant' }); scene.st.T = scene.st.want = readScroll(); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('cut'))); }, 230);
 }
+
+// Desktop wheel input gets a restrained inertial glide; touch and reduced-motion keep native scrolling.
+let wheelTarget = null, wheelRAF = 0;
+function glideWheel() {
+  if (wheelTarget === null) { wheelRAF = 0; return; }
+  const current = scrollY, remaining = wheelTarget - current;
+  if (Math.abs(remaining) < .8) {
+    scrollTo({ top: wheelTarget, behavior: 'instant' });
+    wheelTarget = null; wheelRAF = 0; return;
+  }
+  scrollTo({ top: current + remaining * .105, behavior: 'instant' });
+  wheelRAF = requestAnimationFrame(glideWheel);
+}
+if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaY) < .5) return;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    e.preventDefault();
+    if (wheelTarget === null) wheelTarget = scrollY;
+    wheelTarget = clamp(wheelTarget + e.deltaY * unit, 0, root.scrollHeight - innerHeight);
+    if (!wheelRAF) wheelRAF = requestAnimationFrame(glideWheel);
+  }, { passive: false });
+}
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   const id = a.getAttribute('href').slice(1); if (id === 'main') return;
