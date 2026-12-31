@@ -1,3 +1,8 @@
+## 31 DEC 2026 · V1.1.45
+- Removed the opening aircraft airflow streaks so the HSA-700 is presented cleanly in flight rather than surrounded by technical flow lines.
+- Increased the opening cloud-deck movement to create a stronger sense of forward speed, while keeping the aircraft motion subtle and natural.
+- Added restrained aircraft bob and bank variation for a more lifelike opening flight impression; later airflow visualisation scenes remain available.
+
 ## 31 DEC 2026 · V1.1.44
 - Prevented late page-load, font-load and 3D initialisation callbacks from repeatedly forcing the page back to its URL hash.
 - Initial deep links now settle only once, and normal visitor navigation takes priority immediately.
