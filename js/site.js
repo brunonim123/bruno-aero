@@ -138,11 +138,11 @@ let wheelTarget = null, wheelRAF = 0;
 function glideWheel() {
   if (wheelTarget === null) { wheelRAF = 0; return; }
   const current = scrollY, remaining = wheelTarget - current;
-  if (Math.abs(remaining) < .8) {
+  if (Math.abs(remaining) < .45) {
     scrollTo({ top: wheelTarget, behavior: 'instant' });
     wheelTarget = null; wheelRAF = 0; return;
   }
-  scrollTo({ top: current + remaining * .105, behavior: 'instant' });
+  scrollTo({ top: current + remaining * .062, behavior: 'instant' });
   wheelRAF = requestAnimationFrame(glideWheel);
 }
 if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
