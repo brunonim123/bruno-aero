@@ -26,7 +26,7 @@ jobs:
             exit 1
           }
 
-      - name: Copy the official BA mark
+      - name: Install Blender\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y blender\n\n      - name: Render the real HSA-700 model\n        working-directory: film-001\n        env:\n          HSA_STL: public/models/HSA-700 U-01 V1.stl\n          HSA_PREVIEW: public/assets/hsa-700-preview.png\n        run: blender --background --python scripts/render_hsa.py\n\n      - name: Copy the official BA mark
         run: |
           mkdir -p film-001/public/brand film-001/public/audio
           cp assets/bruno-aero-mark.svg film-001/public/brand/bruno-aero-mark.svg
