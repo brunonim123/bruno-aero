@@ -139,7 +139,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   const id = a.getAttribute('href').slice(1); if (id === 'main') return;
   const y = yFor(id); if (y === null) return;
-  e.preventDefault(); setMenu(false); history.pushState(null, '', '#' + id); travel(y);
+  e.preventDefault(); touched = true; setMenu(false); history.pushState(null, '', '#' + id); travel(y);
   const h = $('h1,h2', document.getElementById(id)); h.tabIndex = -1; h.style.outline = 'none'; setTimeout(() => h.focus({ preventScroll: true }), 420);
 });
 const toHash = () => { const y = yFor(location.hash.slice(1) || 'launch'); if (y !== null) travel(y, true); };
@@ -186,10 +186,16 @@ measure(); drawHeader(); T = readScroll(); drawSteps();
 addEventListener('scroll', drawHeader, { passive: true });
 let rz; const relayout = () => { clearTimeout(rz); rz = setTimeout(() => { measure(); drawHeader(); scene && scene.resize(); }, 60); };
 addEventListener('resize', relayout); new ResizeObserver(relayout).observe($('main'));
-// Opening a link to a section: land again as the page settles, unless the visitor has started scrolling.
-let touched = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => { touched = true; }, { once: true, passive: true }));
-const settleHash = () => requestAnimationFrame(() => requestAnimationFrame(() => { measure(); if (location.hash && !touched) toHash(); }));
-document.fonts.ready.then(settleHash); addEventListener('load', () => { settleHash(); setTimeout(settleHash, 400); });
+// Apply an incoming deep link at most once. Never re-apply it after the visitor starts navigating.
+let touched = false, initialHashApplied = !location.hash;
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => { touched = true; }, { once: true, passive: true }));
+const settleInitialHash = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+  if (touched || initialHashApplied) return;
+  const id = location.hash.slice(1), y = id ? yFor(id) : null;
+  if (y !== null) { travel(y, true); initialHashApplied = true; }
+}));
+document.fonts.ready.then(settleInitialHash);
+addEventListener('load', settleInitialHash);
 if ('scrollRestoration' in history && location.hash) history.scrollRestoration = 'manual';
 requestAnimationFrame(loop);
 initMotion();
@@ -203,7 +209,7 @@ initMotion();
     const lite = matchMedia('(max-width: 999px), (pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
     const s = await createScene({ canvas, lite, reduced: reduced.matches });
     s.st.want = s.st.T = readScroll(); scene = s; window.__flight = s;
-    settleHash(); requestAnimationFrame(() => stage.classList.add('live'));
+    requestAnimationFrame(() => stage.classList.add('live'));
     canvas.addEventListener('webglcontextlost', () => { scene = null; root.classList.add('no-3d'); });
   } catch (err) { console.warn('3D view unavailable:', err.message); root.classList.add('no-3d'); }
 })();
