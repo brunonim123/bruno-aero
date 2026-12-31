@@ -1,3 +1,8 @@
+## 31 DEC 2026 · V1.1.39
+- Removed the custom desktop inertial wheel-glide loop completely; wheel input now moves directly with no interpolation or momentum.
+- Reduced desktop wheel travel to 0.5× the browser-reported wheel delta for slower, controlled scrolling.
+- Removed smooth anchor scrolling from nearby chapter jumps; touch scrolling and reduced-motion behaviour remain native.
+
 ## 31 DEC 2026 · V1.1.38
 - Reduced the desktop inertial wheel-glide interpolation factor from 0.035 to 0.0035, making the glide approximately ten times more gradual.
 - Preserved the existing doubled wheel-travel distance, native touch scrolling and reduced-motion behaviour.
