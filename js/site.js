@@ -72,7 +72,7 @@ function drawSteps() {
 }
 
 // Labels joined to points on the 3D models -----------------------------------------------------
-const SLOTS = { 'hsa:nose': [.79, .66], 'hsa:wing': [.24, .76], 'hsa:fins': [.62, .15], 'hsa:core': [.53, .78], 'hsa:edf': [.79, .46], 'drone:rotor': [.8, .2], 'drone:board': [.8, .38], 'drone:battery': [.8, .56], 'drone:cam': [.8, .74] };
+const SLOTS = { 'hsa:nose': [.79, .66], 'hsa:wing': [.24, .76], 'hsa:fins': [.62, .15], 'hsa:core': [.53, .78], 'hsa:edf': [.79, .41], 'drone:rotor': [.8, .2], 'drone:board': [.8, .38], 'drone:battery': [.8, .56], 'drone:cam': [.8, .74] };
 const NS = 'http://www.w3.org/2000/svg';
 const labels = $$('[data-anchor]').map(el => {
   const g = document.createElementNS(NS, 'g'), line = document.createElementNS(NS, 'line'), dot = document.createElementNS(NS, 'circle');
@@ -146,7 +146,7 @@ function easeWheel() {
     wheelRAF = 0;
     return;
   }
-  scrollTo({ top: scrollY + remaining * 0.18, behavior: 'instant' });
+  scrollTo({ top: scrollY + remaining * 0.08, behavior: 'instant' });
   wheelRAF = requestAnimationFrame(easeWheel);
 }
 if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) {
@@ -155,7 +155,7 @@ if (!mobileLayout && !reduced.matches && matchMedia('(pointer: fine)').matches) 
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     e.preventDefault();
     if (wheelTarget === null) wheelTarget = scrollY;
-    wheelTarget = clamp(wheelTarget + e.deltaY * unit * 0.05, 0, root.scrollHeight - innerHeight);
+    wheelTarget = clamp(wheelTarget + e.deltaY * unit * 0.005, 0, root.scrollHeight - innerHeight);
     if (!wheelRAF) wheelRAF = requestAnimationFrame(easeWheel);
   }, { passive: false });
 }
