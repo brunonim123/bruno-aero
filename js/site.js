@@ -159,7 +159,7 @@ $$('[data-decide]').forEach((b, _, list) => b.addEventListener('click', () => {
 
  // HSA-700 conceptual control-surface demonstration
  const aircraftControlState = { aileronL:0, aileronR:0, elevatorL:0, elevatorR:0, rudder:0, flaps:0 };
- const controlInputs = $('[data-aircraft-control]');
+ const controlInputs = $$('[data-aircraft-control]');
  const applyAircraftControls = () => {
    if (scene) scene.setControlSurfaces(aircraftControlState);
    controlInputs.forEach(input => {
