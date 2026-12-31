@@ -1,3 +1,8 @@
+## 31 DEC 2026 · V1.1.46
+- Added illustrative movable aileron, elevator, rudder and flap surfaces to the HSA-700 website model, with visible hinge lines and a restrained metallic finish.
+- Added an interactive control panel with independent left/right aileron and elevator sliders, rudder and flap controls, live position readouts and a neutral reset.
+- Connected the controls to the 3D model; clearly labelled the surfaces and movement as a visual concept demonstration, not validated flight-control geometry or an operational aircraft system.
+
 ## 31 DEC 2026 · V1.1.45
 - Removed the aircraft airflow and wing-vortex ribbon visuals from the scene so the HSA-700 is shown without wind streaks.
 - Increased the opening cloud-deck movement to create a stronger sense of forward speed, while keeping the aircraft motion subtle and natural.
