@@ -120,10 +120,10 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     const shown = T < HF + 1 || end; craftRig.visible = shown;
     if (shown) {
       craft.set({ gather: ga, points: pts, draw: dr, lines, solid, explode, time: t,
-        flowA: Math.max(flowIn * flowOut * .8, (T < at(L, .9) ? .16 * (1 - dissolve) : 0), end ? .14 : 0), vortA: smooth(T, at(H, .76), at(H, .9)) * flowOut, flowHead: T > H && T < HF ? flowIn : 1 });
+        flowA: 0, vortA: 0, flowHead: 1 });
       const calm = 1 - Math.max(explode, inPromise ? 1 : 0);
-      craftRig.position.set(end ? 0 : craftX(T), Math.sin(t * .5) * .07 * calm + (T > G - .1 && T < H ? smooth(T, G - .1, at(G, .08)) * (1 - smooth(T, at(G, .95), at(H, .02))) * .75 : 0), T > G - .2 && T < H ? smooth(T, G - .1, at(G, .08)) * (1 - smooth(T, at(G, .95), at(H, .02))) * 2.4 : 0);
-      craftRig.rotation.set(Math.sin(t * .37) * .028 * calm - go * .5 * (1 - smooth(T, HF + .9, HF + 1)), craftYaw(end ? CT : T) + (T < HF + .6 || end ? st.drag : 0), Math.sin(t * .31) * .012 * calm + go * .04);
+      craftRig.position.set(end ? 0 : craftX(T), Math.sin(t * .5) * .09 * calm + (T > G - .1 && T < H ? smooth(T, G - .1, at(G, .08)) * (1 - smooth(T, at(G, .95), at(H, .02))) * .75 : 0), T > G - .2 && T < H ? smooth(T, G - .1, at(G, .08)) * (1 - smooth(T, at(G, .95), at(H, .02))) * 2.4 : 0);
+      craftRig.rotation.set(Math.sin(t * .37) * .035 * calm - go * .5 * (1 - smooth(T, HF + .9, HF + 1)), craftYaw(end ? CT : T) + (T < HF + .6 || end ? st.drag : 0), Math.sin(t * .31) * .018 * calm + go * .04);
       craft.uni.uTime.value = t; craft.ribbons.forEach(r => { r.material.uniforms.uTime.value = t * .8; });
     }
     // Feature drone ------------------------------------------------------------
@@ -150,7 +150,7 @@ export async function createScene({ canvas, lite, reduced, onReady }) {
     const dv = T > DF ? 0 : dev * (1 - st.settle) * alpha;
     world.terrU.uMark.value.set(swarm.flagPos.x, swarm.flagPos.z, 1.7 + .12 * Math.sin(t * 2), dv);
     // World -------------------------------------------------------------------
-    world.time.value = t; world.cloudU.uSpeed.value = t * .12;
+    world.time.value = t; world.cloudU.uSpeed.value = t * .27;
     const cl = Math.max(1 - smooth(T, at(L, .7), at(P, .05)), smooth(T, at(H, .7), at(H, .95)) * (1 - smooth(T, at(H, 1), at(H, 1.15))) * .8, smooth(T, CT - .05, CT + .3), smooth(T, HF + .64, HF + .8) * (1 - smooth(T, HF + .9, D + .02)) * .8);
     const te = Math.max(sIn * (1 - smooth(T, at(S, 1.04), at(S, 1.18))), mIn * (1 - smooth(T, SO + .7, CT)));
     const gl = Math.max(cl, te * .75, .12);
