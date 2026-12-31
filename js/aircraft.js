@@ -270,7 +270,7 @@ export async function createAircraft({ points = 26000 } = {}) {
     const geometry = new THREE.ShapeGeometry(shape, 2); if (plane === 'wing') geometry.rotateX(Math.PI/2);
     const panel = new THREE.Mesh(geometry, controlMaterial); panel.position.y = plane === 'wing' ? .012 : 0; pivot.add(panel);
     const outline = new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: 0x1b2831, transparent: true, opacity: .9 })); outline.position.copy(panel.position); pivot.add(outline);
-    const hinge = new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,span*.94,10), hingeMaterial); hinge.rotation.x=Math.PI/2; hinge.position.set(0,.008,0); pivot.add(hinge);
+    const hinge = new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,span*.94,10), hingeMaterial); if (plane === 'wing') hinge.rotation.x=Math.PI/2; hinge.position.set(0,.008,0); pivot.add(hinge);
     group.add(pivot); return pivot;
   };
   const controls = {
