@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9e3ec"/><stop offset=".48" stop-color="#8397aa"/><stop offset="1" stop-color="#344454"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<ellipse cx="600" cy="520" rx="360" ry="150" fill="#789ab9" opacity=".15" filter="url(#glow)"/>
+<!-- Deliberately illustrative, non-scale concept silhouette; not the HSA-700 source model. -->
+<path d="M600 105 L654 420 L1050 650 L1050 704 L647 600 L628 835 L760 910 L760 950 L600 900 L440 950 L440 910 L572 835 L553 600 L150 704 L150 650 L546 420 Z" fill="url(#body)" stroke="#d9e3ec" stroke-width="5" stroke-linejoin="round"/>
+<path d="M600 145 L615 430 L600 520 L585 430 Z" fill="#eef3f7" opacity=".75"/>
+<path d="M600 530 L600 875" stroke="#e4edf5" stroke-width="3" opacity=".45"/>
+<path d="M205 670 L548 580 M995 670 L652 580" stroke="#dce7f0" stroke-width="3" opacity=".42"/>
+</svg>
