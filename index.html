@@ -53,9 +53,9 @@
     nav { display: flex; align-items: center; gap: 23px; flex-wrap: wrap; }
     nav a { color: var(--muted); text-decoration: none; font-size: 13px; }
     nav a:hover { color: var(--text); }
-    .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(760px, calc(100svh - 72px)); padding: 110px 0 100px; border-bottom: 1px solid var(--line); background: #21170f; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(16, 11, 7, .88) 0%, rgba(16, 11, 7, .68) 43%, rgba(16, 11, 7, .12) 100%), linear-gradient(0deg, rgba(16, 11, 7, .62), transparent 58%); }
-    .hero-image { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+    .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(760px, calc(100svh - 72px)); padding: 110px 0 100px; border-bottom: 1px solid var(--line); background: transparent; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(16, 11, 7, .32) 0%, rgba(16, 11, 7, .18) 43%, rgba(16, 11, 7, .04) 100%), linear-gradient(0deg, rgba(16, 11, 7, .22), transparent 58%); }
+    .hero-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1; visibility: visible; object-position: center 48%; }
     .hero .wrap { position: relative; z-index: 2; }
     .hero .eyebrow { color: #ffd18a; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
     .hero h1 { text-shadow: 0 3px 28px rgba(0,0,0,.45); }
@@ -101,7 +101,7 @@
       .topbar-inner { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 14px; }
       nav { gap: 15px; }
       .hero { min-height: 620px; padding: 78px 0 72px; }
-      .hero::before { background: linear-gradient(90deg, rgba(16, 11, 7, .82), rgba(16, 11, 7, .3)), linear-gradient(0deg, rgba(16, 11, 7, .55), transparent 60%); }
+      .hero::before { background: linear-gradient(90deg, rgba(16, 11, 7, .28), rgba(16, 11, 7, .12)), linear-gradient(0deg, rgba(16, 11, 7, .18), transparent 60%); }
       .hero-image { object-position: 55% center; }
       section { padding: 54px 0; }
       .section-head { align-items: flex-start; flex-direction: column; }
@@ -139,7 +139,7 @@
 
   <main>
     <section class="hero" id="home">
-      <img class="hero-image" src="./assets/bruno-sunset.webp" alt="Silhouette of Bruno standing on a rocky ridge at sunset, holding a drone controller, with a drone in the sky.">
+      <img class="hero-image" src="./assets/bruno-sunset.webp" loading="eager" fetchpriority="high" alt="Silhouette of Bruno standing on a rocky ridge at sunset, holding a drone controller, with a drone in the sky.">
       <div class="wrap">
         <div class="eyebrow">Personal portfolio · BRUNO AERO</div>
         <h1>Bruno Moralewski</h1>
@@ -263,8 +263,8 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
-      <span class="update">V1.1.52 · UPDATED 01 JAN 2027 · 02:10 GMT+0</span>
-      <span>NEWS 037 · 01 JAN 2027 — Improved hero-photo layer visibility and added the @bybrunom TikTok profile.</span>
+      <span class="update">V1.1.53 · UPDATED 01 JAN 2027 · 02:18 GMT+0</span>
+      <span>NEWS 038 · 01 JAN 2027 — Reduced the hero colour overlay and made the portrait image load eagerly.</span>
     </div>
   </footer>
 </body>
