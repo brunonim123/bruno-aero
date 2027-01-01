@@ -54,9 +54,9 @@
     nav a { color: var(--muted); text-decoration: none; font-size: 13px; }
     nav a:hover { color: var(--text); }
     .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(760px, calc(100svh - 72px)); padding: 110px 0 100px; border-bottom: 1px solid var(--line); background: #21170f; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(16, 11, 7, .88) 0%, rgba(16, 11, 7, .68) 43%, rgba(16, 11, 7, .12) 100%), linear-gradient(0deg, rgba(16, 11, 7, .62), transparent 58%); }
-    .hero-image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
-    .hero .wrap { position: relative; z-index: 1; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(16, 11, 7, .88) 0%, rgba(16, 11, 7, .68) 43%, rgba(16, 11, 7, .12) 100%), linear-gradient(0deg, rgba(16, 11, 7, .62), transparent 58%); }
+    .hero-image { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+    .hero .wrap { position: relative; z-index: 2; }
     .hero .eyebrow { color: #ffd18a; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
     .hero h1 { text-shadow: 0 3px 28px rgba(0,0,0,.45); }
     .hero p { color: #f0dfcc; text-shadow: 0 2px 18px rgba(0,0,0,.65); }
@@ -240,6 +240,7 @@
         </div>
         <div class="socials">
           <a href="https://www.tiktok.com/@brunoaero.co" target="_blank" rel="noopener noreferrer">TikTok <span>@brunoaero.co ↗</span></a>
+          <a href="https://www.tiktok.com/@bybrunom" target="_blank" rel="noopener noreferrer">TikTok <span>@bybrunom ↗</span></a>
           <a href="https://www.youtube.com/@brunoaeroco" target="_blank" rel="noopener noreferrer">YouTube <span>@brunoaeroco ↗</span></a>
           <a href="https://x.com/brunoaeroco" target="_blank" rel="noopener noreferrer">X <span>@brunoaeroco ↗</span></a>
           <a href="https://www.instagram.com/brunoaero.co/" target="_blank" rel="noopener noreferrer">Instagram <span>@brunoaero.co ↗</span></a>
@@ -262,8 +263,8 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
-      <span class="update">V1.1.51 · UPDATED 01 JAN 2027 · 02:09 GMT+0</span>
-      <span>NEWS 036 · 01 JAN 2027 — Added the personal sunset hero photograph and refreshed the portfolio palette.</span>
+      <span class="update">V1.1.52 · UPDATED 01 JAN 2027 · 02:10 GMT+0</span>
+      <span>NEWS 037 · 01 JAN 2027 — Improved hero-photo layer visibility and added the @bybrunom TikTok profile.</span>
     </div>
   </footer>
 </body>
