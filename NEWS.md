@@ -333,3 +333,9 @@ This is a visual concept animation only. It does not represent a validated propu
 - Adjusted the hero photograph, overlay and content stacking order so the image is explicitly rendered between the hero background and readable text overlay.
 - Added the second TikTok profile, @bybrunom, alongside @brunoaero.co in the Socials section.
 - Updated the visible release version and timestamp.
+
+
+## 01 JAN 2027 · V1.1.53
+- Reduced the dark colour overlay substantially so the supplied hero photograph remains clearly visible across desktop and mobile layouts.
+- Removed the opaque hero background fallback from above the image, explicitly retained image visibility, and prioritised loading the hero photograph.
+- Updated release metadata and visible last-updated timestamp.
