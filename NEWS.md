@@ -346,3 +346,9 @@ This is a visual concept animation only. It does not represent a validated propu
 - Embedded the verified image directly in the portfolio hero so the page no longer depends on the broken image file path.
 - Preserved the existing warm sunset theme, simple portfolio layout, readable text overlay and responsive hero treatment.
 - Updated the visible release version and last-updated timestamp.
+
+
+## 01 JAN 2027 · V1.1.60
+- Restored the BRUNO AERO aerospace and advanced-technology website from the last complete pre-portfolio release (V1.1.49), preserving its original page structure, aircraft presentation, project sections, motion system, legal pages and supporting assets.
+- Kept the personal portfolio in the separate brunonim123/portfolio repository so both websites have distinct identities and codebases.
+- Updated the BRUNO AERO release version and visible last-updated timestamp.
