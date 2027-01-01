@@ -1,3 +1,7 @@
+## 01 JAN 2027 · V1.1.61
+- Added the Pinterest domain-verification meta tag to the homepage document head so Pinterest can verify ownership of the BRUNO AERO website.
+- Updated the visible release version and last-updated timestamp.
+
 ## 31 DEC 2026 · V1.1.49
 - Removed the per-cell procedural noise from the HSA-700 surface reveal shader, which could create unwanted square-like patches across the aircraft mesh.
 - Kept the original CAD geometry, component separation, materials and reveal animation; the surface now reveals continuously without random cell cut-outs.
