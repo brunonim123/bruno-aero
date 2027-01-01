@@ -2,314 +2,259 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080d12">
-  <title>BRUNO AERO: Aerospace &amp; AI, documented honestly</title>
-  <meta name="description" content="BRUNO AERO is an independent aerospace and AI initiative for people who want to follow ambitious ideas through honest, documented engineering progress.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101419">
+  <title>Bruno Moralewski — Projects & Portfolio</title>
+  <meta name="description" content="The personal portfolio of Bruno Moralewski: projects across aerospace, artificial intelligence and software engineering, alongside BRUNO AERO.">
   <link rel="canonical" href="https://brunonim123.github.io/bruno-aero/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BRUNO AERO">
-  <meta property="og:description" content="Independent aerospace and AI. Ambition, documented with evidence.">
+  <meta property="og:title" content="Bruno Moralewski — Projects & Portfolio">
+  <meta property="og:description" content="Projects, certifications, interests and the work behind BRUNO AERO.">
   <meta property="og:url" content="https://brunonim123.github.io/bruno-aero/">
-  <meta property="og:image" content="https://brunonim123.github.io/bruno-aero/assets/social-preview.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <script>
-    // Motion classes go on before first paint. If the scripts fail, everything becomes visible after 4 s.
-    (function (d) {
-      d.classList.add('js');
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-pending');
-      setTimeout(function () { d.classList.remove('motion-pending'); if (!d.classList.contains('ready')) d.classList.remove('js'); }, 4000);
-    })(document.documentElement);
-  </script>
-  <link rel="preload" href="./fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/site.css">
-  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-  <script src="./vendor/gsap.min.js" defer></script>
-  <script src="./vendor/ScrollTrigger.min.js" defer></script>
-  <script src="./vendor/SplitText.min.js" defer></script>
-  <script src="./js/site.js" type="module"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101419;
+      --panel: #171e25;
+      --panel-soft: #141a20;
+      --line: #2b343d;
+      --text: #edf1f4;
+      --muted: #a4afb8;
+      --accent: #a9bdca;
+      --max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration-color: #627481; text-underline-offset: 4px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 20, 25, .96);
+    }
+    .topbar-inner {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 14px; font-weight: 750; letter-spacing: .11em; }
+    .brand img { width: 38px; height: 30px; object-fit: contain; }
+    .brand span span { color: var(--accent); }
+    nav { display: flex; align-items: center; gap: 23px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13px; }
+    nav a:hover { color: var(--text); }
+    .hero { padding: 100px 0 82px; border-bottom: 1px solid var(--line); }
+    .eyebrow, .kicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { max-width: 800px; margin: 17px 0 16px; font-size: clamp(42px, 8vw, 76px); line-height: 1.02; letter-spacing: -.055em; font-weight: 680; }
+    .hero p { max-width: 670px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 650; }
+    .button.primary { background: #dce5eb; border-color: #dce5eb; color: #111820; }
+    .button:hover { border-color: var(--accent); color: var(--text); }
+    .button.primary:hover { background: white; color: #111820; }
+    section { padding: 70px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 25px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 27px; }
+    h2 { margin: 5px 0 0; font-size: clamp(27px, 4vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
+    .section-intro { max-width: 510px; margin: 0; color: var(--muted); font-size: 14px; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .project, .info-card { padding: 23px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .status { color: var(--accent); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 750; }
+    .project h3, .info-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.02em; }
+    .project p, .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .project .meta { margin-top: 17px; color: #c1cbd2; font-size: 12px; }
+    .project .links { display: flex; gap: 16px; margin-top: 17px; font-size: 13px; font-weight: 650; }
+    .empty-state { padding: 25px; background: var(--panel-soft); border: 1px dashed #43515d; border-radius: 7px; }
+    .empty-state p { max-width: 650px; margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
+    .about-copy { padding: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
+    .about-copy p { margin: 0 0 15px; color: var(--muted); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .focus-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .focus-list li { padding: 13px 15px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 5px; color: #d8e0e5; font-size: 13px; }
+    .socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .socials a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; text-decoration: none; font-size: 13px; }
+    .socials a span { color: var(--muted); font-size: 11px; }
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0 0; }
+    .contact-row p { margin: 0; color: var(--muted); font-size: 13px; }
+    .contact-row a { font-size: 14px; font-weight: 650; }
+    footer { padding: 24px 0 34px; color: var(--muted); font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .update { color: #c0ccd4; }
+    @media (max-width: 700px) {
+      .topbar-inner { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 14px; }
+      nav { gap: 15px; }
+      .hero { padding: 72px 0 62px; }
+      section { padding: 54px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .projects, .about-grid { grid-template-columns: 1fr; }
+      .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      nav { gap: 12px; }
+      nav a { font-size: 12px; }
+      .socials { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <div class="desktop-intro" id="desktop-intro" role="region" aria-label="BRUNO AERO engineering introduction">
-    <div class="intro-scene intro-fullscreen" aria-hidden="true">
-      <div class="intro-topline"><span>BRUNO AERO / EXPERIENCE</span><span>01 — 03</span></div>
-      <div class="fullscreen-composition">
-        <div class="sunrise-disc"></div>
-        <p class="fullscreen-eyebrow">A BETTER VIEW STARTS HERE</p>
-        <div class="fullscreen-command"><span>PRESS</span><strong>F11</strong></div>
-        <p class="fullscreen-subline">TO ENTER FULL SCREEN</p>
-        <div class="fullscreen-key"><span>F11</span><i>FULL SCREEN</i></div>
-      </div>
-      <div class="intro-bottomline"><strong>BRUNO AERO</strong><span>TAKE IN THE FULL EXPERIENCE</span></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="Bruno Moralewski home">
+        <img src="./assets/bruno-aero-mark.svg" alt="">
+        <span>BRUNO <span>AERO</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#about">About</a>
+        <a href="#socials">Socials</a>
+      </nav>
     </div>
-    <div class="intro-scene intro-identity" aria-hidden="true">
-      <div class="intro-topline"><span>BRUNO AERO</span><span>02 — 03 / INDEPENDENT TECHNOLOGY INITIATIVE</span></div>
-      <div class="identity-lockup">
-        <div class="identity-mark"><img src="./assets/bruno-aero-mark.svg" alt=""></div>
-        <div class="identity-wordmark">BRUNO <b>AERO</b></div>
-        <div class="identity-rule"></div>
-        <div class="identity-descriptor">AEROSPACE <i>/</i> ARTIFICIAL INTELLIGENCE <i>/</i> ENGINEERING</div>
-      </div>
-      <div class="identity-coordinates"><span>EST. 2026</span><span>INDEPENDENT / RESEARCH-LED / ENGINEERING-FOCUSED</span><span>BA — 002</span></div>
-    </div>
-    <div class="intro-scene intro-capabilities" aria-hidden="true">
-      <div class="intro-topline"><span>ENGINEERING PORTFOLIO</span><span>03 — 03</span></div>
-      <div class="capability-heading"><span>TECHNICAL FOCUS AREAS</span><b>SYSTEMS IN DEVELOPMENT</b></div>
-      <div class="capability-grid">
-        <div class="capability-cell"><small>01 / AIR</small><b>AERIAL<br>SYSTEMS</b><span>Airframe concepts · Flight systems research</span><div class="cell-index">AS-01</div></div>
-        <div class="capability-cell"><small>02 / INTELLIGENCE</small><b>ARTIFICIAL<br>INTELLIGENCE</b><span>Machine learning · Human-led analysis</span><div class="cell-index">AI-02</div></div>
-        <div class="capability-cell"><small>03 / ENGINEERING</small><b>ADVANCED<br>ENGINEERING</b><span>Digital modelling · Systems evaluation</span><div class="cell-index">AE-03</div></div>
-      </div>
-      <div class="intro-bottomline"><strong>BRUNO AERO</strong><span>RESEARCH / DESIGN / ITERATION / DOCUMENTATION</span></div>
-    </div>
-    <div class="intro-interface"><span class="intro-index" aria-hidden="true">BA / INTRO 001</span><span class="intro-status" aria-hidden="true">BRUNO AERO — 12 SEC</span><button type="button" id="intro-skip" tabindex="-1">SKIP INTRO <span>↗</span></button></div>
-    
-    <div class="intro-progress"><span></span></div>
-    <div class="intro-transition-panel" aria-hidden="true"></div>
-  </div>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="stage" aria-hidden="true"><canvas id="stage"></canvas></div>
-
-  <header class="header" data-nav>
-    <a class="brand" href="#launch" aria-label="BRUNO AERO, back to launch">
-      <img src="./assets/bruno-aero-mark.svg" alt="" width="36" height="28"><span>BRUNO <b>AERO</b></span>
-    </a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="nav" aria-label="Main">
-      <a href="#projects">Projects</a>
-      <a href="#hsa-700">HSA-700</a>
-      <a href="#drone-guard-ai">Drone Guard AI</a>
-      <a href="#milestone">2029</a>
-      <a href="#socials">Socials</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <span class="progress" aria-hidden="true"></span>
   </header>
 
-  <main id="main">
-    <section class="flight" id="launch" data-ch="0" style="--len:220" aria-labelledby="hero-title">
-      <div class="pin pin-hero">
-        <div class="hero-copy" data-step="-1,.68">
-          <h1 id="hero-title" data-m="lines">BRUNO AERO</h1>
-          <div class="hero-row">
-            <p class="hero-audience">An independent aerospace and AI initiative for enthusiasts, students, engineers and curious builders who want to follow ambitious ideas as they develop.</p>
-            <div class="actions">
-              <a class="button button-solid" href="#projects">Explore projects</a>
-              <a class="button" href="#contact">Contact</a>
-              <a class="button" href="#socials">Socials</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="flight" id="promise" data-ch="1" style="--len:480" aria-labelledby="promise-title">
-      <div class="pin">
-        <div class="step" data-step=".04,.34">
-          <h2 id="promise-title">We show the work, not just the ambition.</h2>
-          <p>Every project starts as scattered ideas and open questions.</p>
-        </div>
-        <div class="step" data-step=".37,.63">
-          <h2>First comes the drawing.</h2>
-          <p>Every update will separate what is built, what is being researched and what still needs proving.</p>
-        </div>
-        <div class="step" data-step=".66,1.1">
-          <h2>Then comes the evidence.</h2>
-          <p>Honest updates, clear limitations and no invented results. Outcomes and delivery dates are not guaranteed.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="flight" id="projects" data-ch="2" style="--len:260" aria-labelledby="projects-title">
-      <div class="pin pin-projects">
-        <div class="projects-head" data-step="0,.98">
-          <h2 id="projects-title">Built around big questions.</h2>
-          <p>Early-stage projects at the intersection of aerospace and intelligent technology. Work in progress, documented honestly.</p>
-        </div>
-        <ul class="project-links" data-step=".08,.98">
-          <li><a href="#drone-guard-ai"><strong>Drone Guard AI</strong><span>Artificial intelligence, research &amp; development</span></a></li>
-          <li><a href="#hsa-700"><strong>HSA-700 U-01 V1</strong><span>Aerospace engineering, concept study</span></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="flight" id="hsa-700" data-ch="3" style="--len:640" aria-labelledby="hsa-title">
-      <div class="pin">
-        <div class="step" data-step=".02,.24">
-          <h2 id="hsa-title">HSA-700 U-01 V1</h2>
-          <p>A conceptual high-speed unmanned-aircraft study used to develop aerospace design skills through CAD, visualisation and documented engineering research. It is an educational concept, not a tested or flight‑ready aircraft.</p>
-        </div>
-        <div class="step step-callouts" data-step=".32,.62">
-          <h2>Opened up, part by part.</h2>
-          <ul class="callouts">
-            <li data-anchor="hsa:nose" data-at=".35"><h3>Slender nose</h3><p>A long, narrow point moves air aside gradually.</p></li>
-            <li data-anchor="hsa:wing" data-at=".39"><h3>Delta wings</h3><p>The triangular outline keeps the wing swept well back.</p></li>
-            <li data-anchor="hsa:fins" data-at=".43"><h3>Twin fins</h3><p>Upright surfaces help an aircraft hold its direction.</p></li>
-            <li data-anchor="hsa:core" data-at=".47"><h3>Inner body</h3><p>A separate part, modelled inside the open tail.</p></li>
-            <li data-anchor="hsa:edf" data-at=".51"><h3>EDF-style fan</h3><p>A visual ducted-fan illustration inside the tail. It explains the model’s appearance, not a tested propulsion system or performance claim.</p></li>
-          </ul>
-        </div>
-        <div class="step" data-step=".72,1.02">
-          <h2>How air might move around it.</h2>
-          <p>Air parts at the nose, then can roll into spirals above a swept wing. Designers study that motion because it changes how an aircraft flies.</p>
-          <p class="note">Lines drawn to explain the idea. They are not simulation results.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="file" id="hsa-file" data-ch="4" aria-labelledby="hsa-file-title">
-      <div class="wrap file-wrap">
-        <h2 id="hsa-file-title" data-m="lines">An early aerospace concept, explored digitally.</h2>
-        <p class="lead" data-m="block">HSA-700 U-01 V1 is an early conceptual aircraft study and part of BRUNO AERO’s aerospace learning portfolio. The project explores how a design can be developed and communicated through digital modelling, visual presentation, research notes and iterative review. The model is a visual representation of the current concept only; it does not demonstrate validated performance, structural suitability or flight capability.</p>
-        <div class="facts" data-m="rows">
-          <div data-m-item><h3>Current stage</h3><p>Early concept development. It has not been flight‑tested and is not flight‑ready.</p></div>
-          <div data-m-item><h3>Project focus</h3><ul><li>Concept design and digital modelling</li><li>Visual form and design iteration</li><li>Documenting questions and design trade-offs</li><li>Building a traceable record of revisions and assumptions</li><li>Separating visual concepts from evidence-backed engineering conclusions</li></ul></div>
-          <div data-m-item><h3>Work underway</h3><ul><li>Maintaining the digital concept model and design revisions</li><li>Improving the visual presentation and technical documentation</li><li>Studying foundational aerodynamics and design trade-offs at an educational level</li><li>Recording assumptions separately from validated findings</li></ul></div>
-          <div data-m-item><h3>Future direction</h3><p>The next stage is a clearer digital engineering portfolio: design rationale, concept comparisons, appropriate simulation learning and a traceable revision history. Any analysis will be labelled as exploratory until independently checked.</p></div>
-        </div>
-        <p class="note" data-m="block">HSA = High-Speed Aircraft. U = Unmanned. 01 = project sequence. V1 = version one. Concept study only; not a flight‑ready design.</p>
-      </div>
-    </section>
-
-    <section class="flight" id="drone-guard-ai" data-ch="5" style="--len:560" aria-labelledby="drone-title">
-      <div class="pin">
-        <div class="step" data-step=".04,.3">
-          <h2 id="drone-title">Drone Guard AI</h2>
-          <p>An early-stage AI initiative exploring how software could help organise monitoring information, surface relevant changes and support human-led situational awareness.</p>
-        </div>
-        <div class="step step-callouts" data-step=".4,.76">
-          <h2>What is inside a drone?</h2>
-          <ul class="callouts">
-            <li data-anchor="drone:rotor" data-at=".43"><h3>Rotors</h3><p>Four spinning blades lift it and steer it.</p></li>
-            <li data-anchor="drone:board" data-at=".47"><h3>Flight computer</h3><p>Keeps it level, many times a second.</p></li>
-            <li data-anchor="drone:battery" data-at=".51"><h3>Battery</h3><p>Sets how long it can stay up.</p></li>
-            <li data-anchor="drone:cam" data-at=".55"><h3>Camera</h3><p>One source of the information people must review.</p></li>
-          </ul>
-          <p class="note">A generic drone, shown to explain the subject. It is not a BRUNO AERO product.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="flight" id="drone-system" data-ch="6" style="--len:760" aria-labelledby="system-title">
-      <div class="pin">
-        <div class="step" data-step=".06,.22">
-          <h2 id="system-title">Too much to watch at once.</h2>
-          <p>The project starts with one question: how can complex monitoring information become clear, reviewable context for people?</p>
-        </div>
-        <div class="step" data-step=".27,.46">
-          <h2>Organise it.</h2>
-          <p>Software could help arrange what is moving, so the pattern becomes visible.</p>
-        </div>
-        <div class="step" data-step=".51,.7">
-          <h2>Surface what changed.</h2>
-          <p>When something leaves the pattern, show it with its uncertainty. False alerts are part of the problem, so the system should never sound more certain than it is.</p>
-        </div>
-        <div class="step step-decide" data-step=".75,1.06">
-          <h2>Leave the decision to a person.</h2>
-          <p>One drone has left its track. You decide what happens next.</p>
-          <p class="interaction-hint">INTERACTIVE SCENE — select an option below to change how the small drone group responds.</p>
-          <div class="actions" role="group" aria-label="Interactive sample: choose how the drone group responds">
-            <button class="button" type="button" data-decide="routine" aria-pressed="false">Mark as routine</button>
-            <button class="button" type="button" data-decide="review" aria-pressed="false">Send for review</button>
-          </div>
-          <p class="decision" role="status" aria-live="polite"></p>
-        </div>
-        <p class="note pin-note" data-step=".06,1.06">Concept illustration with sample data. No operational capability or detection accuracy is claimed.</p>
-        <div class="tag" data-tag aria-hidden="true"><b>Left its track</b><span>Cause unknown</span></div>
-      </div>
-    </section>
-
-    <section class="file" id="drone-file" data-ch="7" aria-labelledby="drone-file-title">
-      <div class="wrap file-wrap">
-        <h2 id="drone-file-title" data-m="lines">Researching responsible intelligent monitoring.</h2>
-        <p class="lead" data-m="block">Drone Guard AI is BRUNO AERO’s primary AI research project. It explores the broader challenge of turning complex monitoring information into clear, reviewable context for people. Current work is centred on defining the problem, studying suitable AI approaches, understanding limitations and documenting how human oversight, privacy and reliability should shape any future prototype. It remains a research project; no operational system or detection performance is being claimed.</p>
-        <div class="facts" data-m="rows">
-          <div data-m-item><h3>Current stage</h3><p>Research and concept development. No operational capability or completed product is being claimed.</p></div>
-          <div data-m-item><h3>Research themes</h3><ul><li>Responsible AI and human oversight</li><li>Reliability, uncertainty and false-alert awareness</li><li>Privacy-conscious monitoring concepts</li><li>Clear explanations and human review of AI-generated outputs</li><li>Testing assumptions before defining any prototype scope</li></ul></div>
-          <div data-m-item><h3>Work underway</h3><ul><li>Defining the problem and intended users before selecting technology</li><li>Reviewing accessible AI and computer-vision learning material</li><li>Planning controlled, privacy-conscious evaluation with clearly labelled sample data</li><li>Recording uncertainty, limitations and cases where a person must make the decision</li></ul></div>
-          <div data-m-item><h3>Future direction</h3><p>A small educational prototype may follow once the research scope, safety boundaries and evaluation criteria are clear. Any future results will be published with the conditions and limitations needed to interpret them.</p></div>
-        </div>
-        <p class="note" data-m="block">More work will be shared as it develops. No unfinished concept is presented as a completed product.</p>
-      </div>
-    </section>
-
-    <section class="flight" id="milestone" data-ch="8" style="--len:380" aria-labelledby="milestone-title">
-      <div class="pin pin-milestone">
-        <div class="milestone" data-step=".34,1.06">
-          <h2 id="milestone-title">1 January 2029, 00:00 UK</h2>
-          <div class="countdown" role="timer" aria-label="Time left until 1 January 2029">
-            <div><strong data-time="days">0</strong><span>days</span></div>
-            <div><strong data-time="hours">00</strong><span>hours</span></div>
-            <div><strong data-time="minutes">00</strong><span>minutes</span></div>
-            <div><strong data-time="seconds">00</strong><span>seconds</span></div>
-          </div>
-          <p class="note">A public milestone target, not a guaranteed launch or project-completion date.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="plain" id="socials" data-ch="9" aria-labelledby="socials-title">
+  <main>
+    <section class="hero" id="home">
       <div class="wrap">
-        <div class="split">
-          <h2 id="socials-title" data-m="lines">Stay in the loop.</h2>
-          <p class="lead" data-m="block">Follow BRUNO AERO for project updates, experiments and the latest from the development journey.</p>
-        </div>
-        <ul class="social-list" data-m="list">
-          <li data-m-item><a href="https://www.tiktok.com/@brunoaero.co" target="_blank" rel="noopener noreferrer"><b>TikTok</b><span>@brunoaero.co</span></a></li>
-          <li data-m-item><a href="https://www.youtube.com/@brunoaeroco" target="_blank" rel="noopener noreferrer"><b>YouTube</b><span>@brunoaeroco</span></a></li>
-          <li data-m-item><a href="https://x.com/brunoaeroco" target="_blank" rel="noopener noreferrer"><b>X</b><span>@brunoaeroco</span></a></li>
-          <li data-m-item><a href="https://www.instagram.com/brunoaero.co/" target="_blank" rel="noopener noreferrer"><b>Instagram</b><span>@brunoaero.co</span></a></li>
-          <li data-m-item><a href="https://www.threads.net/@brunoaero.co" target="_blank" rel="noopener noreferrer"><b>Threads</b><span>@brunoaero.co</span></a></li>
-          <li data-m-item><a href="https://www.pinterest.com/brunoaeroco/" target="_blank" rel="noopener noreferrer"><b>Pinterest</b><span>@brunoaeroco</span></a></li>
-          <li data-m-item><a href="https://www.reddit.com/user/brunoaeroco/" target="_blank" rel="noopener noreferrer"><b>Reddit</b><span>u/brunoaeroco</span></a></li>
-          <li data-m-item><a href="https://bsky.app/profile/brunoaeroco.bsky.social" target="_blank" rel="noopener noreferrer"><b>Bluesky</b><span>@brunoaeroco.bsky.social</span></a></li>
-          <li data-m-item><a href="https://discord.gg/227cspM7Qm" target="_blank" rel="noopener noreferrer"><b>Discord</b><span>Join the community</span></a></li>
-        </ul>
-        <div class="quotes" data-m="block">
-          <blockquote>“One of the most ambitious, but realistic initiatives I’ve seen in a while.”</blockquote>
-          <blockquote>“I’m interested to follow your journey.”</blockquote>
-          <p class="note">Community feedback reported by the founder from an engineering community; not independently verified by this website.</p>
+        <div class="eyebrow">Personal portfolio · BRUNO AERO</div>
+        <h1>Bruno Moralewski</h1>
+        <p>I’m an independent builder interested in aerospace, artificial intelligence and engineering. This is where I share the projects I’m developing, what I’m learning and the work behind BRUNO AERO.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View projects</a>
+          <a class="button" href="#about">About me</a>
+          <a class="button" href="mailto:brunoaero.contact@proton.me">Email</a>
         </div>
       </div>
     </section>
 
-    <section class="plain" id="contact" data-ch="10" aria-labelledby="contact-title">
+    <section id="projects">
       <div class="wrap">
-        <div class="split">
-          <h2 id="contact-title" data-m="lines">Let’s talk technology.</h2>
-          <p class="lead" data-m="block">For general enquiries, collaboration ideas or questions about current projects, send an email or join the community.</p>
+        <div class="section-head">
+          <div><div class="kicker">Selected work</div><h2>Projects</h2></div>
+          <p class="section-intro">A selection of current and past work. Project stages are labelled clearly; concepts and prototypes are not presented as finished products.</p>
         </div>
-        <div class="contact-actions" data-m="block">
-          <a class="email" href="mailto:brunoaero.contact@proton.me">brunoaero.contact<wbr>@proton.me</a>
-          <div class="actions">
-            <a class="button button-solid" href="https://discord.gg/227cspM7Qm" target="_blank" rel="noopener noreferrer">Join the Discord community</a>
-            <a class="button" href="https://chat.whatsapp.com/BorLncCXImR0WLmwdzBmBQ" target="_blank" rel="noopener noreferrer">Join the WhatsApp community</a>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><span class="status">Primary project · Research</span></div>
+            <h3>Drone Guard AI</h3>
+            <p>A civilian AI and computer-vision research project exploring how visual monitoring information could be organised, analysed and presented for human review. The focus includes responsible AI, uncertainty, privacy and human oversight.</p>
+            <div class="meta">Artificial intelligence · Computer vision · Monitoring research</div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="status">Concept study</span></div>
+            <h3>HSA-700 U-01 V1</h3>
+            <p>An educational high-speed unmanned-aircraft concept explored through digital modelling, visualisation and aerospace research. It is a conceptual study, not a tested or flight-ready aircraft.</p>
+            <div class="meta">Aerospace · CAD · Digital visualisation</div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="status">Prototype · Paused</span></div>
+            <h3>BRUNO AERO Flow</h3>
+            <p>An educational airflow visualisation project intended to help explore flow around imported 3D models. It is a learning and visualisation tool, not a full computational fluid dynamics solver.</p>
+            <div class="meta">Python · Visualisation · Aerospace learning</div>
+            <div class="links"><a href="https://github.com/brunonim123/bruno-aero-flow" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="status">Foundation prototype · Paused</span></div>
+            <h3>HYPNOS AI</h3>
+            <p>An early local-AI assistant and knowledge-tool experiment exploring private, locally run AI workflows and connections to a personal knowledge base. Development is currently paused.</p>
+            <div class="meta">Local AI · Python · Knowledge systems</div>
+            <div class="links"><a href="https://github.com/brunonim123/bruno-aero-hypnos-ai" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Qualifications & recognition</div><h2>Certifications</h2></div>
+          <p class="section-intro">A record of verified qualifications, completed courses and competition recognition.</p>
+        </div>
+        <div class="empty-state">
+          <strong>No certifications published yet.</strong>
+          <p>This section is ready for verified certificates, awards and competition results as they are earned. Nothing is listed here until it can be accurately confirmed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">The person & the initiative</div><h2>About</h2></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <h3>About Bruno</h3>
+            <p>I’m Bruno Moralewski. I enjoy learning by building things, exploring difficult technical questions and turning ideas into projects that can be tested, improved and explained.</p>
+            <p>My interests include aerospace engineering, artificial intelligence, computer vision, software development, CAD, simulation and technology entrepreneurship. I’m continuing to develop my skills across these areas and use each project as an opportunity to learn.</p>
+            <p>I value clear documentation, honest claims, responsible engineering and showing the difference between an early idea, a working prototype and something that has actually been validated.</p>
+            <h3 style="margin-top:24px">About BRUNO AERO</h3>
+            <p>BRUNO AERO is my independent, developing aerospace and advanced-technology initiative. Its work brings together aerospace, AI and engineering through research, concept development, software experiments and documented progress. It is an independent project, not a claim of formal partnerships or commercial deployment.</p>
           </div>
-        </div>
-        <div class="faq">
-          <h3 data-m="lines">Frequently asked questions</h3>
-          <div class="faq-items" data-m="rows">
-            <details data-m-item><summary>What is BRUNO AERO?</summary><p>An independent initiative exploring aerospace engineering and AI through research, concept development and documented learning.</p></details>
-            <details data-m-item><summary>Who is the website for?</summary><p>Aerospace and AI enthusiasts, students, engineers, researchers and curious builders who want to follow ambitious ideas as they develop.</p></details>
-            <details data-m-item><summary>Are the projects finished products?</summary><p>No. Drone Guard AI is an early-stage research initiative and HSA-700 U-01 V1 is a conceptual study. The website does not claim operational performance or flight readiness.</p></details>
-            
+          <div>
+            <div class="kicker" style="margin:4px 0 13px">Areas I’m developing</div>
+            <ul class="focus-list">
+              <li>Aerospace engineering & aircraft concepts</li>
+              <li>Artificial intelligence & machine learning</li>
+              <li>Computer vision & image analysis</li>
+              <li>Python & software development</li>
+              <li>CAD, 3D modelling & visualisation</li>
+              <li>Simulation, research & technical communication</li>
+              <li>Product development & entrepreneurship</li>
+            </ul>
           </div>
         </div>
       </div>
-      <footer class="footer">
-        <div class="wrap">
-          <div class="wordmark" data-m="wordmark" aria-hidden="true">BRUNO AERO</div>
-          <div class="footer-row">
-            <span>© 2026 BRUNO AERO</span><span class="footer-updated">V1.1.49 · UPDATED 31 DEC 2026 · 04:14 GMT+0</span>
-            <nav aria-label="Legal"><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./cookies.html">Cookies</a><a href="./refunds.html">Refunds</a></nav>
-          </div>
+    </section>
+
+    <section id="socials">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Find me online</div><h2>Socials & links</h2></div>
+          <p class="section-intro">Follow my work and BRUNO AERO across these platforms.</p>
         </div>
-      </footer>
+        <div class="socials">
+          <a href="https://www.tiktok.com/@brunoaero.co" target="_blank" rel="noopener noreferrer">TikTok <span>@brunoaero.co ↗</span></a>
+          <a href="https://www.youtube.com/@brunoaeroco" target="_blank" rel="noopener noreferrer">YouTube <span>@brunoaeroco ↗</span></a>
+          <a href="https://x.com/brunoaeroco" target="_blank" rel="noopener noreferrer">X <span>@brunoaeroco ↗</span></a>
+          <a href="https://www.instagram.com/brunoaero.co/" target="_blank" rel="noopener noreferrer">Instagram <span>@brunoaero.co ↗</span></a>
+          <a href="https://www.threads.net/@brunoaero.co" target="_blank" rel="noopener noreferrer">Threads <span>@brunoaero.co ↗</span></a>
+          <a href="https://www.pinterest.com/brunoaeroco/" target="_blank" rel="noopener noreferrer">Pinterest <span>@brunoaeroco ↗</span></a>
+          <a href="https://www.reddit.com/user/brunoaeroco/" target="_blank" rel="noopener noreferrer">Reddit <span>u/brunoaeroco ↗</span></a>
+          <a href="https://bsky.app/profile/brunoaeroco.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky <span>@brunoaeroco ↗</span></a>
+          <a href="https://www.linkedin.com/in/bruno-moralewski-306a05430/" target="_blank" rel="noopener noreferrer">LinkedIn <span>Bruno Moralewski ↗</span></a>
+          <a href="https://discord.gg/227cspM7Qm" target="_blank" rel="noopener noreferrer">Discord <span>Community ↗</span></a>
+          <a href="https://chat.whatsapp.com/BorLncCXImR0WLmwdzBmBQ" target="_blank" rel="noopener noreferrer">WhatsApp <span>Community ↗</span></a>
+        </div>
+        <div class="contact-row">
+          <p>For enquiries, ideas or project questions:</p>
+          <a href="mailto:brunoaero.contact@proton.me">brunoaero.contact@proton.me</a>
+        </div>
+      </div>
     </section>
   </main>
-  <svg class="leaders" aria-hidden="true"></svg>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
+      <span class="update">V1.1.50 · UPDATED 01 JAN 2027 · 01:35 GMT+0</span>
+      <span>NEWS 035 · 01 JAN 2027 — Simplified personal portfolio launched for review.</span>
+    </div>
+  </footer>
 </body>
 </html>
