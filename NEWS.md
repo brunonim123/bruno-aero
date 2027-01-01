@@ -321,3 +321,9 @@
 - Kept the aircraft CAD asset and surrounding model geometry unchanged.
 
 This is a visual concept animation only. It does not represent a validated propulsion design or performance specification.
+
+## 01 JAN 2027 · V1.1.51
+- Added Bruno's supplied sunset photograph as the personal portfolio hero image, cropped to remove the screenshot's black letterbox bars and optimised for web delivery.
+- Reworked the portfolio colour palette around the photograph: warm amber and sunset gold accents, muted sandstone text and deep charcoal-brown surfaces.
+- Preserved the simple Projects, Certifications, About and Socials structure, with responsive image treatment and readable contrast overlays.
+- Corrected the release metadata to V1.1.51 and updated the visible timestamp.

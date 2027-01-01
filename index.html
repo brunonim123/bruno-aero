@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101419">
+  <meta name="theme-color" content="#21170f">
   <title>Bruno Moralewski — Projects & Portfolio</title>
   <meta name="description" content="The personal portfolio of Bruno Moralewski: projects across aerospace, artificial intelligence and software engineering, alongside BRUNO AERO.">
   <link rel="canonical" href="https://brunonim123.github.io/bruno-aero/">
@@ -12,16 +12,17 @@
   <meta property="og:title" content="Bruno Moralewski — Projects & Portfolio">
   <meta property="og:description" content="Projects, certifications, interests and the work behind BRUNO AERO.">
   <meta property="og:url" content="https://brunonim123.github.io/bruno-aero/">
+  <meta property="og:image" content="https://brunonim123.github.io/bruno-aero/assets/bruno-sunset.webp">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #101419;
-      --panel: #171e25;
-      --panel-soft: #141a20;
-      --line: #2b343d;
-      --text: #edf1f4;
-      --muted: #a4afb8;
-      --accent: #a9bdca;
+      --bg: #17120f;
+      --panel: #211a15;
+      --panel-soft: #1b1511;
+      --line: #49372b;
+      --text: #f7efe5;
+      --muted: #c4b3a0;
+      --accent: #efb45f;
       --max: 1040px;
     }
     * { box-sizing: border-box; }
@@ -40,7 +41,7 @@
     .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
     .topbar {
       border-bottom: 1px solid var(--line);
-      background: rgba(16, 20, 25, .96);
+      background: rgba(23, 18, 15, .94); backdrop-filter: blur(14px);
     }
     .topbar-inner {
       min-height: 72px; display: flex; align-items: center;
@@ -52,15 +53,21 @@
     nav { display: flex; align-items: center; gap: 23px; flex-wrap: wrap; }
     nav a { color: var(--muted); text-decoration: none; font-size: 13px; }
     nav a:hover { color: var(--text); }
-    .hero { padding: 100px 0 82px; border-bottom: 1px solid var(--line); }
+    .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(760px, calc(100svh - 72px)); padding: 110px 0 100px; border-bottom: 1px solid var(--line); background: #21170f; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(16, 11, 7, .88) 0%, rgba(16, 11, 7, .68) 43%, rgba(16, 11, 7, .12) 100%), linear-gradient(0deg, rgba(16, 11, 7, .62), transparent 58%); }
+    .hero-image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero .eyebrow { color: #ffd18a; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+    .hero h1 { text-shadow: 0 3px 28px rgba(0,0,0,.45); }
+    .hero p { color: #f0dfcc; text-shadow: 0 2px 18px rgba(0,0,0,.65); }
     .eyebrow, .kicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
     h1 { max-width: 800px; margin: 17px 0 16px; font-size: clamp(42px, 8vw, 76px); line-height: 1.02; letter-spacing: -.055em; font-weight: 680; }
     .hero p { max-width: 670px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 650; }
-    .button.primary { background: #dce5eb; border-color: #dce5eb; color: #111820; }
+    .button.primary { background: #efb45f; border-color: #efb45f; color: #21150b; }
     .button:hover { border-color: var(--accent); color: var(--text); }
-    .button.primary:hover { background: white; color: #111820; }
+    .button.primary:hover { background: #ffd18a; border-color: #ffd18a; color: #21150b; }
     section { padding: 70px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 25px; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 27px; }
     h2 { margin: 5px 0 0; font-size: clamp(27px, 4vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
@@ -93,7 +100,9 @@
     @media (max-width: 700px) {
       .topbar-inner { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 14px; }
       nav { gap: 15px; }
-      .hero { padding: 72px 0 62px; }
+      .hero { min-height: 620px; padding: 78px 0 72px; }
+      .hero::before { background: linear-gradient(90deg, rgba(16, 11, 7, .82), rgba(16, 11, 7, .3)), linear-gradient(0deg, rgba(16, 11, 7, .55), transparent 60%); }
+      .hero-image { object-position: 55% center; }
       section { padding: 54px 0; }
       .section-head { align-items: flex-start; flex-direction: column; }
       .projects, .about-grid { grid-template-columns: 1fr; }
@@ -130,6 +139,7 @@
 
   <main>
     <section class="hero" id="home">
+      <img class="hero-image" src="./assets/bruno-sunset.webp" alt="Silhouette of Bruno standing on a rocky ridge at sunset, holding a drone controller, with a drone in the sky.">
       <div class="wrap">
         <div class="eyebrow">Personal portfolio · BRUNO AERO</div>
         <h1>Bruno Moralewski</h1>
@@ -252,8 +262,8 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
-      <span class="update">V1.1.50 · UPDATED 01 JAN 2027 · 01:35 GMT+0</span>
-      <span>NEWS 035 · 01 JAN 2027 — Simplified personal portfolio launched for review.</span>
+      <span class="update">V1.1.51 · UPDATED 01 JAN 2027 · 02:09 GMT+0</span>
+      <span>NEWS 036 · 01 JAN 2027 — Added the personal sunset hero photograph and refreshed the portfolio palette.</span>
     </div>
   </footer>
 </body>
