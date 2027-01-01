@@ -26,7 +26,7 @@
       --max: 1040px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -55,7 +55,7 @@
     nav a:hover { color: var(--text); }
     .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(760px, calc(100svh - 72px)); padding: 110px 0 100px; border-bottom: 1px solid var(--line); background: transparent; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(16, 11, 7, .32) 0%, rgba(16, 11, 7, .18) 43%, rgba(16, 11, 7, .04) 100%), linear-gradient(0deg, rgba(16, 11, 7, .22), transparent 58%); }
-    .hero-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1; visibility: visible; object-position: center 48%; }
+    .hero-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1; visibility: visible; object-position: center 48%; image-rendering: auto; filter: saturate(1.08) contrast(1.045); transform: scale(1.012); }
     .hero .wrap { position: relative; z-index: 2; }
     .hero .eyebrow { color: #ffe0a6; text-shadow: 0 2px 18px rgba(0,0,0,.7); }
     .hero h1 { text-shadow: 0 3px 28px rgba(0,0,0,.45); }
@@ -115,9 +115,25 @@
       nav a { font-size: 12px; }
       .socials { grid-template-columns: 1fr; }
     }
+
+    [data-reveal] { opacity: 0; transform: translate3d(0, var(--reveal-y, 34px), 0) scale(.985); filter: blur(3px); transition: opacity .72s ease, transform .82s cubic-bezier(.2,.75,.25,1), filter .72s ease; transition-delay: var(--reveal-delay, 0ms); will-change: opacity, transform, filter; }
+    [data-reveal].is-visible { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+    .project, .info-card, .socials a, .button, .brand img { transition: transform .28s ease, border-color .28s ease, background-color .28s ease, box-shadow .28s ease; }
+    .project:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 16px 36px rgba(0,0,0,.18); }
+    .socials a:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--panel-soft); }
+    .button:hover { transform: translateY(-2px); }
+    .brand:hover img { transform: rotate(-5deg) scale(1.08); }
+    nav a { position: relative; transition: color .25s ease; }
+    nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -6px; height: 2px; background: var(--accent); transition: right .28s ease; }
+    nav a:hover::after, nav a:focus-visible::after { right: 0; }
+    @keyframes hero-enter { from { opacity: 0; transform: translateY(24px); filter: blur(5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    .hero .eyebrow, .hero h1, .hero p, .hero-actions { animation: hero-enter .9s cubic-bezier(.2,.75,.25,1) both; }
+    .hero h1 { animation-delay: .1s; }
+    .hero p { animation-delay: .2s; }
+    .hero-actions { animation-delay: .3s; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }\n      [data-reveal] { opacity: 1; transform: none; filter: none; }
     }
   </style>
 </head>
@@ -156,11 +172,11 @@
       <div class="wrap">
         <div class="section-head">
           <div><div class="kicker">Selected work</div><h2>Projects</h2></div>
-          <p class="section-intro">A selection of current and past work. Project stages are labelled clearly; concepts and prototypes are not presented as finished products.</p>
+          <p class="section-intro">A selection of current and past work. Drone Guard AI and HSA-700 are primarily in research and development; BRUNO AERO Flow and HYPNOS AI are paused. Project stages are labelled clearly, and concepts are not presented as finished products.</p>
         </div>
         <div class="projects">
           <article class="project">
-            <div class="project-top"><span class="status">Primary project · Research</span></div>
+            <div class="project-top"><span class="status">Active focus · R&amp;D</span></div>
             <h3>Drone Guard AI</h3>
             <p>A civilian AI and computer-vision research project exploring how visual monitoring information could be organised, analysed and presented for human review. The system concept separates visual input, AI-assisted analysis, event management and the human-facing interface.</p>
             <p><strong>Technical scope:</strong> investigate video-frame analysis, object detection and classification, visual tracking across frames, confidence scoring, event logging and alert presentation. Outputs should communicate uncertainty rather than treating every model prediction as fact.</p>
@@ -168,7 +184,7 @@
             <div class="meta">Computer vision · Object detection · Tracking concepts · Confidence estimation · Event logging · Human-in-the-loop AI</div>
           </article>
           <article class="project">
-            <div class="project-top"><span class="status">Concept study</span></div>
+            <div class="project-top"><span class="status">Concept development · R&amp;D</span></div>
             <h3>HSA-700 U-01 V1</h3>
             <p>An educational high-speed unmanned-aircraft concept explored through digital modelling, visualisation and aerospace research. The current work is centred on documenting the concept and learning the engineering disciplines involved; it is not a tested or flight-ready aircraft.</p>
             <p><strong>Technical study areas:</strong> aircraft configuration, aerodynamic fundamentals, stability concepts, propulsion-system principles, materials considerations and the trade-offs between performance, endurance and structural constraints. Digital models are useful for communicating geometry and design intent, but do not establish real-world performance.</p>
@@ -176,7 +192,7 @@
             <div class="meta">Aerospace fundamentals · CAD · Configuration studies · Engineering trade-offs · Digital visualisation</div>
           </article>
           <article class="project">
-            <div class="project-top"><span class="status">Prototype · Paused</span></div>
+            <div class="project-top"><span class="status">Paused · Foundation prototype</span></div>
             <h3>BRUNO AERO Flow</h3>
             <p>An educational airflow visualisation project intended to help explore flow around imported 3D models. The planned workflow combines geometry input, user-defined flow conditions, basic calculations and visual output. It is a learning and visualisation tool, not a full computational fluid dynamics solver.</p>
             <p><strong>Technical scope:</strong> 2D and 3D STL model input; air or water as the selected fluid; flow direction and speed controls; Reynolds-number calculation; dynamic-pressure estimation; and visual representations such as streamlines and heatmaps. The prototype has displayed example calculated values, but its visualisation and 3D simulation features remain works in progress.</p>
@@ -271,9 +287,34 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
-      <span class="update">V1.1.58 · UPDATED 01 JAN 2027 · 02:45 GMT+0</span>
-      <span>NEWS 043 · 01 JAN 2027 — Expanded project descriptions with technical scope, engineering concepts, development status and clear statements of limitations.</span>
+      <span class="update">V1.1.59 · UPDATED 01 JAN 2027 · 02:49 GMT+0</span>
+      <span>NEWS 044 · 01 JAN 2027 — Clarified active R&amp;D and paused project statuses; introduced bidirectional scroll-reveal animations and refined hero-image rendering.</span>
     </div>
   </footer>
-</body>
+
+<script>
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll('.hero .eyebrow, .hero h1, .hero p, .hero-actions, section:not(.hero) .section-head, .project, .empty-state, .about-copy, .focus-list li, .socials a, .contact-row, footer .footer-row');
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  targets.forEach((el, index) => {
+    el.dataset.reveal = '';
+    const stagger = el.classList.contains('project') || el.closest('.socials') || el.closest('.focus-list');
+    el.style.setProperty('--reveal-delay', (stagger ? (index % 4) * 75 : 0) + 'ms');
+  });
+  let previousY = window.scrollY;
+  const observer = new IntersectionObserver(entries => {
+    const currentY = window.scrollY;
+    const direction = currentY >= previousY ? 1 : -1;
+    previousY = currentY;
+    entries.forEach(entry => {
+      entry.target.style.setProperty('--reveal-y', direction >= 0 ? '34px' : '-34px');
+      if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      else entry.target.classList.remove('is-visible');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  targets.forEach(el => observer.observe(el));
+})();
+</script>
+\n</body>
 </html>
