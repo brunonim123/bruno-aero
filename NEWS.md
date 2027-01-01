@@ -339,3 +339,10 @@ This is a visual concept animation only. It does not represent a validated propu
 - Reduced the dark colour overlay substantially so the supplied hero photograph remains clearly visible across desktop and mobile layouts.
 - Removed the opaque hero background fallback from above the image, explicitly retained image visibility, and prioritised loading the hero photograph.
 - Updated release metadata and visible last-updated timestamp.
+
+
+## 01 JAN 2027 · V1.1.54
+- Replaced the malformed hero image asset with the original supplied sunset portrait, cropped to remove black letterbox bars and optimised as WebP.
+- Embedded the verified image directly in the portfolio hero so the page no longer depends on the broken image file path.
+- Preserved the existing warm sunset theme, simple portfolio layout, readable text overlay and responsive hero treatment.
+- Updated the visible release version and last-updated timestamp.
