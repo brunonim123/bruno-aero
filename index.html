@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3e4cf">
+  <meta name="theme-color" content="#1c120c">
   <title>Bruno Moralewski — Projects & Portfolio</title>
   <meta name="description" content="The personal portfolio of Bruno Moralewski: projects across aerospace, artificial intelligence and software engineering, alongside BRUNO AERO.">
   <link rel="canonical" href="https://brunonim123.github.io/bruno-aero/">
@@ -16,13 +16,13 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #f3e4cf;
-      --panel: #fff3e2;
-      --panel-soft: #ead3b5;
-      --line: #c49a6b;
-      --text: #302116;
-      --muted: #70563f;
-      --accent: #b76522;
+      --bg: #1c120c;
+      --panel: #2a1b12;
+      --panel-soft: #352216;
+      --line: #68452d;
+      --text: #fff0dc;
+      --muted: #d6b99a;
+      --accent: #ff963f;
       --max: 1040px;
     }
     * { box-sizing: border-box; }
@@ -35,13 +35,13 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration-color: #b76522; text-underline-offset: 4px; }
+    a { color: inherit; text-decoration-color: #ff963f; text-underline-offset: 4px; }
     a:hover { color: var(--accent); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
     .topbar {
       border-bottom: 1px solid var(--line);
-      background: rgba(243, 228, 207, .94); backdrop-filter: blur(14px);
+      background: rgba(28, 18, 12, .94); backdrop-filter: blur(14px);
     }
     .topbar-inner {
       min-height: 72px; display: flex; align-items: center;
@@ -65,9 +65,9 @@
     .hero p { max-width: 670px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 650; }
-    .button.primary { background: #c9782f; border-color: #c9782f; color: #fff8ef; }
+    .button.primary { background: #ff963f; border-color: #ff963f; color: #241309; }
     .button:hover { border-color: var(--accent); color: var(--text); }
-    .button.primary:hover { background: #e39a50; border-color: #e39a50; color: #24170d; }
+    .button.primary:hover { background: #ffb56f; border-color: #ffb56f; color: #241309; }
     section { padding: 70px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 25px; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 27px; }
     h2 { margin: 5px 0 0; font-size: clamp(27px, 4vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
@@ -78,16 +78,16 @@
     .status { color: var(--accent); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 750; }
     .project h3, .info-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.02em; }
     .project p, .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .project .meta { margin-top: 17px; color: #8a603c; font-size: 12px; }
+    .project .meta { margin-top: 17px; color: #d9a16b; font-size: 12px; }
     .project .links { display: flex; gap: 16px; margin-top: 17px; font-size: 13px; font-weight: 650; }
-    .empty-state { padding: 25px; background: var(--panel-soft); border: 1px dashed #b9895d; border-radius: 7px; }
+    .empty-state { padding: 25px; background: var(--panel-soft); border: 1px dashed #a66b3d; border-radius: 7px; }
     .empty-state p { max-width: 650px; margin: 5px 0 0; color: var(--muted); font-size: 14px; }
     .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
     .about-copy { padding: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
     .about-copy p { margin: 0 0 15px; color: var(--muted); }
     .about-copy p:last-child { margin-bottom: 0; }
     .focus-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-    .focus-list li { padding: 13px 15px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 5px; color: #493421; font-size: 13px; }
+    .focus-list li { padding: 13px 15px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 5px; color: #f0d4b3; font-size: 13px; }
     .socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .socials a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; text-decoration: none; font-size: 13px; }
     .socials a span { color: var(--muted); font-size: 11px; }
@@ -96,7 +96,7 @@
     .contact-row a { font-size: 14px; font-weight: 650; }
     footer { padding: 24px 0 34px; color: var(--muted); font-size: 11px; }
     .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .update { color: #76583e; }
+    .update { color: #d6b99a; }
     @media (max-width: 700px) {
       .topbar-inner { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 14px; }
       nav { gap: 15px; }
@@ -263,8 +263,8 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
-      <span class="update">V1.1.56 · UPDATED 01 JAN 2027 · 23:00 GMT+0</span>
-      <span>NEWS 041 · 01 JAN 2027 — Brightened the portfolio with a warm sandstone, cream and amber colour palette while retaining the sunset photography.</span>
+      <span class="update">V1.1.57 · UPDATED 01 JAN 2027 · 23:05 GMT+0</span>
+      <span>NEWS 042 · 01 JAN 2027 — Refined the palette to keep the site dark and rich in brown tones, with brighter orange and amber highlights instead of a white background.</span>
     </div>
   </footer>
 </body>
