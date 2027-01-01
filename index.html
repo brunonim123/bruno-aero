@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#21170f">
+  <meta name="theme-color" content="#f3e4cf">
   <title>Bruno Moralewski — Projects & Portfolio</title>
   <meta name="description" content="The personal portfolio of Bruno Moralewski: projects across aerospace, artificial intelligence and software engineering, alongside BRUNO AERO.">
   <link rel="canonical" href="https://brunonim123.github.io/bruno-aero/">
@@ -16,13 +16,13 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #17120f;
-      --panel: #211a15;
-      --panel-soft: #1b1511;
-      --line: #49372b;
-      --text: #f7efe5;
-      --muted: #c4b3a0;
-      --accent: #efb45f;
+      --bg: #f3e4cf;
+      --panel: #fff3e2;
+      --panel-soft: #ead3b5;
+      --line: #c49a6b;
+      --text: #302116;
+      --muted: #70563f;
+      --accent: #b76522;
       --max: 1040px;
     }
     * { box-sizing: border-box; }
@@ -35,13 +35,13 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration-color: #627481; text-underline-offset: 4px; }
+    a { color: inherit; text-decoration-color: #b76522; text-underline-offset: 4px; }
     a:hover { color: var(--accent); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
     .topbar {
       border-bottom: 1px solid var(--line);
-      background: rgba(23, 18, 15, .94); backdrop-filter: blur(14px);
+      background: rgba(243, 228, 207, .94); backdrop-filter: blur(14px);
     }
     .topbar-inner {
       min-height: 72px; display: flex; align-items: center;
@@ -57,17 +57,17 @@
     .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(16, 11, 7, .32) 0%, rgba(16, 11, 7, .18) 43%, rgba(16, 11, 7, .04) 100%), linear-gradient(0deg, rgba(16, 11, 7, .22), transparent 58%); }
     .hero-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1; visibility: visible; object-position: center 48%; }
     .hero .wrap { position: relative; z-index: 2; }
-    .hero .eyebrow { color: #ffd18a; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+    .hero .eyebrow { color: #ffe0a6; text-shadow: 0 2px 18px rgba(0,0,0,.7); }
     .hero h1 { text-shadow: 0 3px 28px rgba(0,0,0,.45); }
-    .hero p { color: #f0dfcc; text-shadow: 0 2px 18px rgba(0,0,0,.65); }
+    .hero p { color: #fff1dc; text-shadow: 0 2px 18px rgba(0,0,0,.75); }
     .eyebrow, .kicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
     h1 { max-width: 800px; margin: 17px 0 16px; font-size: clamp(42px, 8vw, 76px); line-height: 1.02; letter-spacing: -.055em; font-weight: 680; }
     .hero p { max-width: 670px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 650; }
-    .button.primary { background: #efb45f; border-color: #efb45f; color: #21150b; }
+    .button.primary { background: #c9782f; border-color: #c9782f; color: #fff8ef; }
     .button:hover { border-color: var(--accent); color: var(--text); }
-    .button.primary:hover { background: #ffd18a; border-color: #ffd18a; color: #21150b; }
+    .button.primary:hover { background: #e39a50; border-color: #e39a50; color: #24170d; }
     section { padding: 70px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 25px; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 27px; }
     h2 { margin: 5px 0 0; font-size: clamp(27px, 4vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
@@ -78,16 +78,16 @@
     .status { color: var(--accent); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 750; }
     .project h3, .info-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.02em; }
     .project p, .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .project .meta { margin-top: 17px; color: #c1cbd2; font-size: 12px; }
+    .project .meta { margin-top: 17px; color: #8a603c; font-size: 12px; }
     .project .links { display: flex; gap: 16px; margin-top: 17px; font-size: 13px; font-weight: 650; }
-    .empty-state { padding: 25px; background: var(--panel-soft); border: 1px dashed #43515d; border-radius: 7px; }
+    .empty-state { padding: 25px; background: var(--panel-soft); border: 1px dashed #b9895d; border-radius: 7px; }
     .empty-state p { max-width: 650px; margin: 5px 0 0; color: var(--muted); font-size: 14px; }
     .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
     .about-copy { padding: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
     .about-copy p { margin: 0 0 15px; color: var(--muted); }
     .about-copy p:last-child { margin-bottom: 0; }
     .focus-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-    .focus-list li { padding: 13px 15px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 5px; color: #d8e0e5; font-size: 13px; }
+    .focus-list li { padding: 13px 15px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 5px; color: #493421; font-size: 13px; }
     .socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .socials a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; text-decoration: none; font-size: 13px; }
     .socials a span { color: var(--muted); font-size: 11px; }
@@ -96,7 +96,7 @@
     .contact-row a { font-size: 14px; font-weight: 650; }
     footer { padding: 24px 0 34px; color: var(--muted); font-size: 11px; }
     .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .update { color: #c0ccd4; }
+    .update { color: #76583e; }
     @media (max-width: 700px) {
       .topbar-inner { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 14px; }
       nav { gap: 15px; }
@@ -263,8 +263,8 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2027 Bruno Moralewski · BRUNO AERO</span>
-      <span class="update">V1.1.55 · UPDATED 01 JAN 2027 · 02:37 GMT+0</span>
-      <span>NEWS 040 · 01 JAN 2027 — Connected the hero image directly to the exact original JPEG supplied in the BRUNO AERO portfolio repository.</span>
+      <span class="update">V1.1.56 · UPDATED 01 JAN 2027 · 23:00 GMT+0</span>
+      <span>NEWS 041 · 01 JAN 2027 — Brightened the portfolio with a warm sandstone, cream and amber colour palette while retaining the sunset photography.</span>
     </div>
   </footer>
 </body>
