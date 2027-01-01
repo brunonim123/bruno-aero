@@ -327,3 +327,9 @@ This is a visual concept animation only. It does not represent a validated propu
 - Reworked the portfolio colour palette around the photograph: warm amber and sunset gold accents, muted sandstone text and deep charcoal-brown surfaces.
 - Preserved the simple Projects, Certifications, About and Socials structure, with responsive image treatment and readable contrast overlays.
 - Corrected the release metadata to V1.1.51 and updated the visible timestamp.
+
+
+## 01 JAN 2027 · V1.1.52
+- Adjusted the hero photograph, overlay and content stacking order so the image is explicitly rendered between the hero background and readable text overlay.
+- Added the second TikTok profile, @bybrunom, alongside @brunoaero.co in the Socials section.
+- Updated the visible release version and timestamp.
